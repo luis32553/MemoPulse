@@ -1,0 +1,85 @@
+﻿@model ChoosePlaceVm
+@{
+    ViewData["Title"] = "Choose a place";
+    ViewData["Bare"] = true;
+    var backUrl = Model.From == "edit"
+        ? Url.Action("Edit", "Reminders", new { id = Model.ReminderId ?? 0 })
+        : Url.Action("Index", "Places");
+    var sel = Model.Selected;
+    var categories = new[] { "Grocery", "Home", "Gym", "Work", "Other" };
+}
+
+<header class="bar">
+    <a class="icon-btn" href="@backUrl" aria-label="Back">@Icons.Get("back", 24)</a>
+    <h1 class="bar-title">Choose a place</h1>
+    <a class="icon-btn" href="@backUrl" aria-label="Close">@Icons.Get("x", 24)</a>
+</header>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="errors">@Model.Error</div>
+}
+
+<form method="post" asp-action="Use" id="place-form">
+    <input type="hidden" name="PlaceId" id="f-id" value="@(sel?.Id ?? 0)" />
+    <input type="hidden" name="Lat" id="f-lat" value="@(sel != null ? sel.Lat.ToString("0.000000") : "0")" />
+    <input type="hidden" name="Lng" id="f-lng" value="@(sel != null ? sel.Lng.ToString("0.000000") : "0")" />
+    <input type="hidden" name="Address" id="f-address" value="@sel?.Address" />
+    <input type="hidden" name="RadiusM" id="f-radius" value="@(sel?.RadiusM ?? 150)" />
+    <input type="hidden" name="From" value="@Model.From" />
+    <input type="hidden" name="ReminderId" value="@Model.ReminderId" />
+
+    <div class="searchbox">
+        @Icons.Get("search", 22)
+        <input type="search" id="q" placeholder="Search a place or address" autocomplete="off" />
+        <button type="button" id="q-clear" class="icon-btn" aria-label="Clear" hidden>@Icons.Get("x", 20)</button>
+    </div>
+
+    <ul class="results" id="results"></ul>
+
+    <div class="map-wrap"><div id="choose-map" class="map map-lg"></div></div>
+    <div class="map-meta">
+        <span>@Icons.Get("pin", 14) Arrival area · <b id="r-label">@(sel?.RadiusM ?? 150)</b> m</span>
+        <span class="muted">Map data © OpenStreetMap</span>
+    </div>
+
+    <div class="name-row">
+        <label>Place name
+            <input type="text" name="Name" id="f-name" value="@sel?.Name" maxlength="120" placeholder="e.g. Greenway Market" />
+        </label>
+        <label>Type
+            <select name="Category" id="f-category">
+                @foreach (var c in categories)
+                {
+                    <option value="@c" selected="@((sel?.Category ?? "Other") == c)">@c</option>
+                }
+            </select>
+        </label>
+    </div>
+
+    <div class="radius-head">
+        <h2>Give yourself a little radius.</h2>
+        <b id="r-big">@(sel?.RadiusM ?? 150) m</b>
+    </div>
+    <div class="chips radius-chips" id="radius-chips">
+        <button type="button" class="chip-btn" data-r="100">100 m</button>
+        <button type="button" class="chip-btn" data-r="150">150 m</button>
+        <button type="button" class="chip-btn" data-r="300">300 m</button>
+        <button type="button" class="chip-btn" data-r="custom">Custom</button>
+    </div>
+    <div class="custom-radius" id="custom-radius" hidden>
+        <label>Radius in metres (50–5000) <input type="number" id="custom-input" min="50" max="5000" step="10" /></label>
+    </div>
+    <p class="hint">@Icons.Get("login", 18) You'll be reminded when you enter this area, not at a specific time. Fences under about 100 m can misfire because phone GPS drifts.</p>
+
+    <button type="submit" class="btn btn-primary btn-block" id="use-btn" disabled>@Icons.Get("pin", 20) Use this location</button>
+</form>
+
+@section Scripts {
+    <script type="application/json" id="cp-config">@Json.Serialize(new
+    {
+        searchUrl = Url.Action("Search", "ChoosePlace"),
+        selected = sel == null ? (object?)null : new { sel.Id, sel.Name, sel.Address, sel.Lat, sel.Lng, sel.RadiusM, sel.Category }
+    })</script>
+    <script type="module" src="~/js/choose-place.js" asp-append-version="true"></script>
+}

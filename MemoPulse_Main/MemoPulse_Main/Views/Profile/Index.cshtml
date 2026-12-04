@@ -1,0 +1,32 @@
+@model ProfileVm
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h1 class="display sm">Your profile</h1>
+<p class="lede">Add your name to personalize MemoPulse.</p>
+
+@if (TempData["Msg"] is string msg)
+{
+    <div class="flash">@msg</div>
+}
+
+@if (!Model.IsEditing && !string.IsNullOrWhiteSpace(Model.Name))
+{
+    <section class="card profile-summary">
+        <span class="eyebrow">NAME</span>
+        <div class="rtitle">@Model.Name</div>
+        <a class="btn btn-soft" asp-action="Edit">@Icons.Get("edit", 16) Edit profile</a>
+    </section>
+}
+else
+{
+    <form method="post" asp-action="Save" class="card profile-form">
+        <div asp-validation-summary="All" class="errors"></div>
+        <label asp-for="Name" class="field-label">Name</label>
+        <input asp-for="Name" class="profile-input" autocomplete="name" maxlength="80" placeholder="Your name" />
+        <span asp-validation-for="Name" class="field-error"></span>
+        <button type="submit" class="btn btn-primary btn-block">@Icons.Get("check", 20) Save profile</button>
+        <a class="link-quiet" asp-controller="Today" asp-action="Index">Cancel</a>
+    </form>
+}

@@ -1,0 +1,69 @@
+@model Reminder
+@{
+    var r = Model;
+    var now = DateTime.Now;
+    var isPlace = r.TriggerType == TriggerType.Place;
+    var next = ViewData["Next"] as DateTime?;
+    var isDone = r.Status == ReminderStatus.Done || r.IsDoneOn(now);
+}
+<div class="card rcard @(isDone ? "is-done" : "")">
+    <a class="rmain" asp-controller="Reminders" asp-action="Details" asp-route-id="@r.Id">
+        <span class="ico @(isPlace ? "ico-sage" : "ico-blush")">@Icons.Get(isPlace ? "pin" : "clock", 26)</span>
+        <span class="rbody">
+            <span class="rtitle">@r.Title</span>
+            <span class="rsub">
+                @if (isPlace && r.Place != null)
+                {
+                    <span>@r.Place.Name · <span class="js-dist" data-lat="@r.Place.Lat" data-lng="@r.Place.Lng" data-radius="@r.Place.RadiusM">…</span></span>
+                }
+                else if (!string.IsNullOrWhiteSpace(r.Notes))
+                {
+                    <span>@r.Notes</span>
+                }
+            </span>
+            <span class="rchips">
+                @if (isPlace)
+                {
+                    <span class="chip chip-sage">@Icons.Get("pin", 14) @(r.Direction == Direction.Arrive ? "On arrival" : "On leave")</span>
+                    <span class="muted">@(r.Status == ReminderStatus.Armed ? "Armed" : r.Status.ToString()) · @(r.Place?.RadiusM ?? 0) m zone</span>
+                }
+                else
+                {
+                    if (r.Time.HasValue)
+                    {
+                        <span class="chip chip-clay">@Icons.Get("clock", 14) @Fmt.Time(r.Time.Value)</span>
+                    }
+                    <span class="muted">
+                        @if (next.HasValue) { <text>Next: @next.Value.ToString("ddd, MMM d")</text> }
+                        else if (r.Source == ReminderSource.Auto) { <text>Auto-created</text> }
+                        else if (r.Time.HasValue && r.OccursOn(now)) { <text>@Fmt.Relative(r.Time.Value, now)</text> }
+                    </span>
+                }
+                @if (r.Priority == Priority.High)
+                {
+                    <span class="chip chip-blush" title="High priority">@Icons.Get("flag", 14) High</span>
+                }
+            </span>
+        </span>
+    </a>
+
+    @* Today-page actions: each one posts to TodayController *@
+    <div class="ractions">
+        @if (isDone)
+        {
+            <form method="post" asp-controller="Today" asp-action="Reopen" asp-route-id="@r.Id">
+                <button type="submit" class="act" title="Mark as not done">@Icons.Get("repeat", 18)</button>
+            </form>
+        }
+        else
+        {
+            <form method="post" asp-controller="Today" asp-action="Complete" asp-route-id="@r.Id">
+                <button type="submit" class="act act-ok" title="Mark complete">@Icons.Get("check", 18)</button>
+            </form>
+        }
+        <a class="act" asp-controller="Today" asp-action="Edit" asp-route-id="@r.Id" title="Edit">@Icons.Get("edit", 18)</a>
+        <form method="post" asp-controller="Today" asp-action="Delete" asp-route-id="@r.Id" data-confirm="Delete this reminder?">
+            <button type="submit" class="act act-del" title="Delete">@Icons.Get("trash", 18)</button>
+        </form>
+    </div>
+</div>
