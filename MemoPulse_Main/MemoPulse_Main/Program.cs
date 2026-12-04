@@ -1,3 +1,7 @@
+using MemoPulse.Data;
+using MemoPulse.Services;
+using Microsoft.EntityFrameworkCore;
+
 namespace MemoPulse_Main
 {
     public class Program
@@ -8,8 +12,26 @@ namespace MemoPulse_Main
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddHttpClient();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlite(builder.Configuration.GetConnectionString("Default") ?? "Data Source=memopulse.db"));
+            builder.Services.AddScoped<ReminderService>();
+            builder.Services.AddScoped<AlertService>();
+            builder.Services.AddScoped<PatternService>();
+            builder.Services.AddScoped<GeocodingService>();
+            builder.Services.AddScoped<ProfileService>();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                db.Database.EnsureCreated();
+                db.Database.ExecuteSqlRaw(
+                    "CREATE TABLE IF NOT EXISTS UserProfiles (" +
+                    "Id INTEGER NOT NULL CONSTRAINT PK_UserProfiles PRIMARY KEY AUTOINCREMENT, " +
+                    "Name TEXT NOT NULL)");
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -27,7 +49,7 @@ namespace MemoPulse_Main
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Today}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
