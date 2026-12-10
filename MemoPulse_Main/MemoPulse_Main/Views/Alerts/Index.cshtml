@@ -12,7 +12,7 @@
     }
 </div>
 
-<button type="button" class="notif-btn" id="notif-btn" hidden>@Icons.Get("bell", 16) Turn on browser notifications</button>
+<button type="button" class="notif-btn" id="notif-btn" hidden>@Icons.Get("bell", 16) Allow Notifications</button>
 
 @if (Model.New.Count == 0)
 {
@@ -45,17 +45,29 @@
         }
         @if (isLoc && r.Place != null)
         {
-            <div class="alert-meta">@Icons.Get("pin", 16) Inside your @r.Place.RadiusM m zone · @r.Priority priority</div>
+            <div class="alert-meta">@Icons.Get("pin", 16) Inside your @r.Place.RadiusM m zone · @r.Priority Priority</div>
         }
-
-        <form method="post" asp-action="Complete" asp-route-id="@a.Id">
-            <button type="submit" class="@(isLoc ? "btn btn-light btn-block" : "btn-inline")">@Icons.Get("check", 18) @(isLoc ? "Mark complete" : "Complete")</button>
-        </form>
-
-        <div class="alert-actions">
-            <button type="button" class="link-action" data-toggle-snooze>@Icons.Get("alarm", 18) Snooze <span class="caret">▾</span></button>
-            <form method="post" asp-action="Dismiss" asp-route-id="@a.Id"><button type="submit" class="link-action">Dismiss</button></form>
-        </div>
+    
+        @if (isLoc)
+        {
+            <form method="post" asp-action="Complete" asp-route-id="@a.Id">
+                <button type="submit" class="btn btn-light btn-block">@Icons.Get("check", 18) Complete</button>
+            </form>
+            <div class="alert-actions">
+                <button type="button" class="link-action" data-toggle-snooze aria-expanded="false">@Icons.Get("alarm", 18) Snooze</button>
+                <form method="post" asp-action="Dismiss" asp-route-id="@a.Id"><button type="submit" class="link-action">Dismiss</button></form>
+            </div>
+        }
+        else
+        {
+            <div class="alert-actions alert-actions-3">
+                <form method="post" asp-action="Complete" asp-route-id="@a.Id">
+                    <button type="submit" class="link-action link-strong">@Icons.Get("check", 18) Complete</button>
+                </form>
+                <button type="button" class="link-action link-accent" data-toggle-snooze aria-expanded="false">Snooze <span class="caret">▾</span></button>
+                <form method="post" asp-action="Dismiss" asp-route-id="@a.Id"><button type="submit" class="link-action link-muted">Dismiss</button></form>
+            </div>
+        }
 
         <form method="post" asp-action="Snooze" asp-route-id="@a.Id" class="snooze-panel" hidden>
             <div class="snooze-label">REMIND ME AGAIN IN</div>

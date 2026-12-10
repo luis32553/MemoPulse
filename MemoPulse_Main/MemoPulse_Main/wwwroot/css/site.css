@@ -6,6 +6,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
+html { scrollbar-gutter: stable; }
 body { font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #ece6d6; color: var(--ink); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -164,9 +165,22 @@ h1, h2 { margin: 0; }
 .alert-card.card .alert-title { color: var(--green); }
 .alert-line, .alert-notes { margin-top: 8px; color: var(--muted); font-size: 17px; }
 .alert-meta { display: flex; gap: 8px; align-items: center; margin: 14px 0; font-size: 15px; }
-.alert-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-.alert-card.card .alert-actions { margin-top: 6px; }
-.alert-card.card .btn-inline { margin-top: 14px; }
+.alert-actions { display: flex; gap: 10px; margin-top: 6px; }
+.alert-actions > form,
+.alert-actions > .link-action { flex: 1 1 0; margin: 0; }
+.alert-actions .link-action {
+  width: 100%; min-height: 48px; padding: 10px 8px; justify-content: center;
+  border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+  font-size: 16px; font-weight: 700; color: var(--green); }
+.alert-actions .link-action:active { transform: scale(.97); }
+.alert-actions-3 { margin-top: 14px; }
+.alert-actions .link-accent { color: var(--clay); background: var(--tan); border-color: transparent; }
+.alert-actions .link-muted { color: var(--ink); font-weight: 700; }
+.alert-dark .alert-actions .link-action {
+  background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.25); color: #fff; }
+.link-action .caret { font-size: 12px; transition: transform .15s; }
+.link-action[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.alert-dark .btn-light { background: var(--bg); }
 .snooze-panel { background: var(--tan); border-radius: 18px; padding: 16px; margin-top: 12px; color: var(--ink); }
 .snooze-label { font-size: 13px; letter-spacing: .5px; color: var(--muted); margin-bottom: 10px; }
 .snooze-chips { display: flex; gap: 10px; }
