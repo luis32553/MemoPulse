@@ -1,0 +1,178 @@
+@model ReminderEditVm
+@{
+    ViewData["Title"] = Model.Id > 0 ? "Edit reminder" : "New reminder";
+    ViewData["Bare"] = true;
+    var isPlace = Model.TriggerType == TriggerType.Place;
+    var backUrl = Model.Id > 0 ? Url.Action("Details", "Reminders", new { id = Model.Id }) : Url.Action("Index", "Today");
+    var dayLetters = new[] { "M", "T", "W", "T", "F", "S", "S" };
+    var dayNames = new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+}
+
+<header class="bar">
+    <a class="icon-btn" href="@backUrl" aria-label="Back">@Icons.Get("back", 24)</a>
+    <h1 class="bar-title">@ViewData["Title"]</h1>
+    <a class="icon-btn" asp-controller="Today" asp-action="Index" aria-label="Close">@Icons.Get("x", 24)</a>
+</header>
+
+<form method="post" asp-action="Save" id="edit-form" novalidate>
+    @* First submit button = what the Enter key presses. Keep it before the "choose a place" button. *@
+    <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Save</button>
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="PlaceId" />
+
+    <div asp-validation-summary="All" class="errors"></div>
+
+    <label class="eyebrow" for="Title">WHAT DO YOU WANT TO REMEMBER?</label>
+    <input asp-for="Title" class="title-input" placeholder="Pick up groceries" autocomplete="off" />
+    <div class="notes-row">
+        @Icons.Get("list", 18)
+        <input asp-for="Notes" class="notes-input" placeholder="Add a note (optional)" autocomplete="off" />
+    </div>
+
+    <div class="label">Remind me…</div>
+    <div class="toggle2" id="trigger-toggle">
+        <label class="t2">
+            <input class="sr" type="radio" name="TriggerType" value="Time" checked="@(!isPlace)" />
+            <span class="t2-face face-clay">@Icons.Get("clock", 20) At a time</span>
+        </label>
+        <label class="t2">
+            <input class="sr" type="radio" name="TriggerType" value="Place" checked="@isPlace" />
+            <span class="t2-face face-green">@Icons.Get("pin", 20) At a place</span>
+        </label>
+    </div>
+
+    @* ------------------------------------------------ place trigger *@
+    <section data-section="Place">
+        <p class="hint">Location triggers when you enter (or leave) the selected area.</p>
+
+        <button type="submit" class="card assigned" asp-controller="Reminders" asp-action="PickPlace" formnovalidate>
+            <span class="assigned-ico">@Icons.Get("pin", 24)</span>
+            <span class="rbody">
+                <span class="eyebrow tight">ASSIGNED LOCATION</span>
+                @if (Model.Place != null)
+                {
+                    <span class="rtitle">@Model.Place.Name</span>
+                    <span class="rsub">@Model.Place.Address · @Model.Place.RadiusM m radius</span>
+                }
+                else
+                {
+                    <span class="rtitle">Choose a place</span>
+                    <span class="rsub">Search or tap the map</span>
+                }
+            </span>
+            @Icons.Get("chevron", 22)
+        </button>
+        <span asp-validation-for="PlaceId" class="field-error"></span>
+
+        <div class="seg seg-radio">
+            <label>
+                <input class="sr" type="radio" name="Direction" value="Arrive" checked="@(Model.Direction == Direction.Arrive)" />
+                <span>When I arrive</span>
+            </label>
+            <label>
+                <input class="sr" type="radio" name="Direction" value="Leave" checked="@(Model.Direction == Direction.Leave)" />
+                <span>When I leave</span>
+            </label>
+        </div>
+
+        <div class="card window-card">
+            <label class="window-head">
+                <span class="assigned-ico plain">@Icons.Get("calendar", 24)</span>
+                <span class="rbody">
+                    <span class="eyebrow tight">SCHEDULED WINDOW</span>
+                    <span class="rtitle">Only notify during a time window</span>
+                </span>
+                <input class="switch-cb" type="checkbox" name="UseWindow" value="true" id="use-window" checked="@Model.UseWindow" />
+            </label>
+            <div class="window-fields" id="window-fields">
+                <label>From <input type="time" name="WindowStart" value="@Fmt.Hm(Model.WindowStart ?? new TimeSpan(17, 0, 0))" /></label>
+                <label>To <input type="time" name="WindowEnd" value="@Fmt.Hm(Model.WindowEnd ?? new TimeSpan(20, 0, 0))" /></label>
+            </div>
+            <span asp-validation-for="WindowStart" class="field-error"></span>
+        </div>
+    </section>
+
+    @* ------------------------------------------------ time trigger *@
+    <section data-section="Time">
+        <p class="hint">You'll get a nudge at this time. Keep MemoPulse open in a tab to receive it.</p>
+        <div class="card time-card">
+            <label>Time <input type="time" name="Time" value="@Fmt.Hm(Model.Time)" /></label>
+            <label>Date <span class="muted">(optional, one-off)</span> <input type="date" name="DueDate" value="@(Model.DueDate.HasValue ? Model.DueDate.Value.ToString("yyyy-MM-dd") : "")" /></label>
+        </div>
+        <span asp-validation-for="Time" class="field-error"></span>
+    </section>
+
+    <div class="repeat-head">
+        <span class="label inline">@Icons.Get("repeat", 18) Repeat weekly</span>
+        <span class="muted" id="days-label"></span>
+    </div>
+    <div class="days">
+        @for (var i = 0; i < 7; i++)
+        {
+            <label class="day" title="@dayNames[i]">
+                <input class="sr" type="checkbox" name="Days" value="@i" checked="@Model.Days.Contains(i)" />
+                <span class="face">@dayLetters[i]</span>
+            </label>
+        }
+    </div>
+
+    <div class="label">Task priority</div>
+    <div class="prio">
+        <label><input class="sr" type="radio" name="Priority" value="Low" checked="@(Model.Priority == Priority.Low)" /><span>Low</span></label>
+        <label><input class="sr" type="radio" name="Priority" value="Normal" checked="@(Model.Priority == Priority.Normal)" /><span>Normal</span></label>
+        <label><input class="sr" type="radio" name="Priority" value="High" checked="@(Model.Priority == Priority.High)" /><span>@Icons.Get("flag", 16) High</span></label>
+    </div>
+
+    <p class="perm" id="perm">@Icons.Get("shield", 18) <span id="perm-text">Checking location access…</span></p>
+
+    <button type="submit" class="btn btn-primary btn-block">@Icons.Get("check", 20) Save reminder</button>
+</form>
+
+@section Scripts {
+    <script>
+        (function () {
+            var form = document.getElementById('edit-form');
+            var names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+            function syncTrigger() {
+                var t = form.querySelector('input[name="TriggerType"]:checked').value;
+                form.querySelectorAll('[data-section]').forEach(function (s) { s.hidden = s.dataset.section !== t; });
+            }
+            function syncWindow() {
+                var on = document.getElementById('use-window').checked;
+                var f = document.getElementById('window-fields');
+                f.classList.toggle('disabled', !on);
+                f.querySelectorAll('input').forEach(function (i) { i.disabled = !on; });
+            }
+            function syncDays() {
+                var picked = [];
+                form.querySelectorAll('input[name="Days"]:checked').forEach(function (c) { picked.push(names[+c.value]); });
+                var label = '';
+                if (picked.length === 7) label = 'Every day';
+                else if (picked.length === 2) label = picked.join(' & ');
+                else label = picked.join(', ');
+                document.getElementById('days-label').textContent = label;
+            }
+
+            form.addEventListener('change', function () { syncTrigger(); syncWindow(); syncDays(); });
+            syncTrigger(); syncWindow(); syncDays();
+
+            // Location permission banner
+            var perm = document.getElementById('perm-text');
+            function show(state) {
+                if (state === 'granted') perm.textContent = 'Location access is on. You’re ready to go.';
+                else if (state === 'denied') perm.textContent = 'Location access is blocked. Allow it in your browser’s site settings for place reminders to work.';
+                else perm.textContent = 'Your browser will ask for location access the first time a place reminder needs it.';
+            }
+            if (navigator.permissions && navigator.permissions.query) {
+                navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+                    show(p.state);
+                    p.onchange = function () { show(p.state); };
+                }).catch(function () { show('prompt'); });
+            } else {
+                show('prompt');
+            }
+        })();
+    </script>
+}

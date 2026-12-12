@@ -1,12 +1,38 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\views\\places\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\views\\places\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "RelativeToolTip": "MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T15:18:51.036Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

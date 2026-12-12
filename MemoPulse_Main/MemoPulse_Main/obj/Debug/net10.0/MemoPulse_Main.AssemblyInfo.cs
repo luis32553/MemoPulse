@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MemoPulse_Main")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+00d9813f0385911ec68107b3bdcbabaa40a2ab8a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72d5f9ffe51d772c2efec752f603d334b0ce99b4")]
 [assembly: System.Reflection.AssemblyProductAttribute("MemoPulse_Main")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MemoPulse_Main")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

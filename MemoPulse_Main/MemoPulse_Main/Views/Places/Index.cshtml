@@ -1,0 +1,84 @@
+@using System.Globalization
+@model List<Place>
+@{
+    ViewData["Title"] = "Places";
+    var mapPlaces = Model.Select(p => new
+    {
+        id = p.Id,
+        name = p.Name,
+        lat = p.Lat,
+        lng = p.Lng,
+        radiusM = p.RadiusM,
+        category = p.Category
+    });
+}
+
+<h1 class="display sm">Places</h1>
+<p class="lede">Saved locations and geofence zones.</p>
+
+@if (TempData["Msg"] is string msg)
+{
+    <div class="flash">@msg</div>
+}
+
+<div class="map-wrap">
+    <div id="places-map" class="map"></div>
+</div>
+<div class="map-meta">
+    <span><span class="dot"></span> @Model.Count @(Model.Count == 1 ? "saved place" : "saved places")</span>
+    <span class="muted">Map data © OpenStreetMap</span>
+</div>
+
+<div class="sec-head">
+    <h2>Saved places</h2>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty">No saved places yet. Add one below to set up location reminders.</div>
+}
+
+@foreach (var p in Model)
+{
+    var activeReminders = p.Reminders.OrderBy(r => r.Title).ToList();
+    <article class="card place-card">
+        <div class="place-head">
+            <span class="ico ico-sage">@Icons.Get(Icons.CategoryIcon(p.Category), 26)</span>
+            <div class="rbody">
+                <div class="rtitle">@p.Name</div>
+                @if (!string.IsNullOrWhiteSpace(p.Address))
+                {
+                    <div class="rsub">@p.Address</div>
+                }
+                <div class="rchips">
+                    <span class="chip chip-sage">@p.Category</span>
+                    <span class="muted">@p.RadiusM m zone · <span class="js-dist" data-lat="@p.Lat.ToString(CultureInfo.InvariantCulture)" data-lng="@p.Lng.ToString(CultureInfo.InvariantCulture)" data-radius="@p.RadiusM">…</span></span>
+                </div>
+            </div>
+            <div class="place-actions">
+                <a class="icon-btn" asp-controller="ChoosePlace" asp-action="Index" asp-route-from="places" asp-route-placeId="@p.Id" title="Edit place" aria-label="Edit @p.Name">@Icons.Get("edit", 20)</a>
+                <form method="post" asp-action="Delete" asp-route-id="@p.Id" data-confirm="Delete @p.Name? Linked reminders will stay on your list.">
+                    <button type="submit" class="icon-btn" title="Delete place" aria-label="Delete @p.Name">@Icons.Get("trash", 20)</button>
+                </form>
+            </div>
+        </div>
+
+        @foreach (var r in activeReminders)
+        {
+            <a class="place-rem" asp-controller="Reminders" asp-action="Details" asp-route-id="@r.Id">
+                <span class="place-rem-title">@r.Title</span>
+                <span class="muted">@(r.Direction == Direction.Arrive ? "On arrival" : "On leave")</span>
+            </a>
+        }
+    </article>
+}
+
+<a class="btn btn-primary btn-block" asp-controller="ChoosePlace" asp-action="Index" asp-route-from="places">
+    @Icons.Get("plus", 20) Add a new place
+</a>
+
+@section Scripts {
+    <script type="module">
+        MPMap.init('places-map', @Json.Serialize(mapPlaces), { locateButton: true });
+    </script>
+}
