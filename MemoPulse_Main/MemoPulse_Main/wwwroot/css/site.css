@@ -186,7 +186,8 @@ h1, h2 { margin: 0; }
 .snooze-chips { display: flex; gap: 10px; }
 .snooze-chips button { flex: 1; padding: 14px 6px; border-radius: 14px; border: 0; background: #fff; font-size: 17px; font-weight: 700; color: var(--clay); }
 .snooze-chips button:first-child { background: var(--clay); color: #fff; }
-.notif-btn { display: flex; align-items: center; gap: 8px; background: var(--tan); border: 0; border-radius: 14px; padding: 10px 14px; margin: 0 0 14px; color: var(--green); font-weight: 700; }
+.notif-btn { display: flex; align-items: center; gap: 8px; background: var(--tan); border: 0; border-radius: 14px; padding: 10px 14px; margin: 0 0 14px; color: var(--green); font-weight: 700; cursor: pointer; }
+.chips-row .notif-btn { margin: 0; }
 
 /* edit reminder + choose place */
 .title-input { width: 100%; border: 0; background: transparent; font-size: 34px; font-weight: 900; letter-spacing: -1px; color: var(--green); padding: 0; outline: none; font-family: inherit; }

@@ -21,12 +21,13 @@ public class AlertsController : Controller
     public async Task<IActionResult> Index()
     {
         var now = DateTime.Now;
-        await _alerts.PollAsync(now);   // opening the page also catches anything that just became due
+        var justFired = await _alerts.PollAsync(now);   // opening the page also catches anything that just became due
 
         var today = now.Date;
         var vm = new AlertsVm
         {
             Now = now,
+            JustFired = justFired,
             New = await _db.FiredAlerts
                 .Include(a => a.Reminder).ThenInclude(r => r.Place)
                 .Where(a => a.State == AlertState.New)
@@ -44,8 +45,11 @@ public class AlertsController : Controller
 
     /// <summary>The browser says the user entered or left a place.</summary>
     [HttpPost]
-    public async Task<IActionResult> Triggered([FromBody] GeofenceEventDto dto)
+    public async Task<IActionResult> Triggered([FromBody] GeofenceEventDto? dto)
     {
+        if (dto is null || dto.PlaceId <= 0 || string.IsNullOrWhiteSpace(dto.Event))
+            return BadRequest(new { error = "Invalid geofence event." });
+
         var alerts = await _alerts.HandleGeofenceAsync(dto.PlaceId, dto.Event, DateTime.Now);
         return Json(new { alerts });
     }

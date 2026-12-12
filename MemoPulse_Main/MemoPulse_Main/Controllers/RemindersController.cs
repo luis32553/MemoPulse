@@ -1,6 +1,5 @@
 using System.Text.Json;
 using MemoPulse.Data;
-using MemoPulse.Helpers;
 using MemoPulse.Models;
 using MemoPulse.Services;
 using MemoPulse.ViewModels;
@@ -15,11 +14,13 @@ public class RemindersController : Controller
     private const string DraftKey = "Draft";
 
     private readonly AppDbContext _db;
+    private readonly ReminderService _reminders;
     private readonly AlertService _alerts;
 
-    public RemindersController(AppDbContext db, AlertService alerts)
+    public RemindersController(AppDbContext db, ReminderService reminders, AlertService alerts)
     {
         _db = db;
+        _reminders = reminders;
         _alerts = alerts;
     }
 
@@ -111,56 +112,15 @@ public class RemindersController : Controller
     [HttpPost]
     public async Task<IActionResult> Save(ReminderEditVm vm)
     {
-        if (vm.TriggerType == TriggerType.Place && vm.PlaceId == null)
-            ModelState.AddModelError(nameof(vm.PlaceId), "Choose a place for this reminder.");
-        if (vm.TriggerType == TriggerType.Time && vm.Time == null)
-            ModelState.AddModelError(nameof(vm.Time), "Pick a time.");
-        if (vm.TriggerType == TriggerType.Place && vm.UseWindow && (vm.WindowStart == null || vm.WindowEnd == null))
-            ModelState.AddModelError(nameof(vm.WindowStart), "Set both a start and an end for the window, or turn it off.");
-
+        _reminders.Validate(vm, ModelState);
         if (!ModelState.IsValid)
         {
             vm.Place = vm.PlaceId.HasValue ? await _db.Places.FindAsync(vm.PlaceId.Value) : null;
             return View("Edit", vm);
         }
 
-        Reminder r;
-        if (vm.Id > 0 && await _db.Reminders.FindAsync(vm.Id) is Reminder existing)
-        {
-            r = existing;
-        }
-        else
-        {
-            r = new Reminder();
-            _db.Reminders.Add(r);
-        }
-
-        r.Title = vm.Title.Trim();
-        r.Notes = string.IsNullOrWhiteSpace(vm.Notes) ? null : vm.Notes.Trim();
-        r.TriggerType = vm.TriggerType;
-        r.PlaceId = vm.PlaceId;
-        r.Direction = vm.Direction;
-        r.Priority = vm.Priority;
-        r.RepeatDays = DayMask.FromDays(vm.Days);
-        r.DueDate = vm.DueDate?.Date;
-
-        if (vm.TriggerType == TriggerType.Time)
-        {
-            r.Time = vm.Time;
-            r.WindowStart = null;
-            r.WindowEnd = null;
-        }
-        else
-        {
-            r.Time = null;
-            r.WindowStart = vm.UseWindow ? vm.WindowStart : null;
-            r.WindowEnd = vm.UseWindow ? vm.WindowEnd : null;
-        }
-
-        // Editing a finished reminder re-arms it.
-        if (r.Status == ReminderStatus.Done) { r.Status = ReminderStatus.Armed; r.CompletedAt = null; }
-
-        await _db.SaveChangesAsync();
-        return RedirectToAction(nameof(Details), new { id = r.Id });
+        var saved = await _reminders.SaveAsync(vm);
+        if (saved is null) return NotFound();
+        return RedirectToAction(nameof(Details), new { id = saved.Id });
     }
 }

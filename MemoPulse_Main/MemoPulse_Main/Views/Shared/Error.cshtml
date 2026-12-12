@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Error";
+    ViewData["Bare"] = true;
+}
+
+<header class="bar">
+    <a class="icon-btn" asp-controller="Today" asp-action="Index" aria-label="Back">@Icons.Get("back", 24)</a>
+    <h1 class="bar-title">Something went wrong</h1>
+    <a class="icon-btn" asp-controller="Today" asp-action="Index" aria-label="Close">@Icons.Get("x", 24)</a>
+</header>
+
+<section class="card">
+    <h2 class="rtitle">Unable to complete that request</h2>
+    <p class="lede">An unexpected error occurred while processing your request.</p>
+    <a class="btn btn-primary btn-block" asp-controller="Today" asp-action="Index">Back to Today</a>
+</section>

@@ -42,7 +42,7 @@ public class AlertService
                 continue;
 
             var target = now.Date.Add(reminder.Time!.Value);
-            if (now < target || now - target > TimeSpan.FromMinutes(1))
+            if (now < target || now - target > TimeSpan.FromMinutes(5))
                 continue;
 
             var alreadyFired = await _db.FiredAlerts.AnyAsync(a =>
@@ -71,9 +71,23 @@ public class AlertService
     public async Task<List<object>> HandleGeofenceAsync(int placeId, string eventName, DateTime now)
     {
         var result = new List<object>();
-        var direction = eventName.Equals("leave", StringComparison.OrdinalIgnoreCase)
-            ? Direction.Leave
-            : Direction.Arrive;
+        if (string.IsNullOrWhiteSpace(eventName)) return result;
+
+        Direction direction;
+        if (eventName.Equals("leave", StringComparison.OrdinalIgnoreCase) ||
+            eventName.Equals("exit", StringComparison.OrdinalIgnoreCase))
+        {
+            direction = Direction.Leave;
+        }
+        else if (eventName.Equals("arrive", StringComparison.OrdinalIgnoreCase) ||
+                 eventName.Equals("enter", StringComparison.OrdinalIgnoreCase))
+        {
+            direction = Direction.Arrive;
+        }
+        else
+        {
+            return result;
+        }
 
         var place = await _db.Places.FindAsync(placeId);
         if (place is null) return result;

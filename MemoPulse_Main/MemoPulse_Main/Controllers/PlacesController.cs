@@ -1,4 +1,5 @@
 using MemoPulse.Data;
+using MemoPulse.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,7 +11,15 @@ public class PlacesController : Controller
 
     public PlacesController(AppDbContext db) => _db = db;
 
-    public IActionResult Index() => View();
+    public async Task<IActionResult> Index()
+    {
+        var places = await _db.Places
+            .Include(p => p.Reminders.Where(r => r.Status != ReminderStatus.Done))
+            .OrderBy(p => p.Name)
+            .AsNoTracking()
+            .ToListAsync();
+        return View(places);
+    }
 
     /// <summary>Lightweight list used by the global geofence watcher in wwwroot/js/geofence.js.</summary>
     [HttpGet]

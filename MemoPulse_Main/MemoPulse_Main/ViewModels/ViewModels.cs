@@ -8,6 +8,7 @@ public class AlertsVm
     public DateTime Now { get; set; }
     public List<FiredAlert> New { get; set; } = new();
     public List<Reminder> CompletedToday { get; set; } = new();
+    public List<object> JustFired { get; set; } = new();
 }
 
 public class SmartVm

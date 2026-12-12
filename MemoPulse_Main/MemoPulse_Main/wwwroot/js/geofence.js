@@ -40,15 +40,97 @@
   }
   function fmtDist(m) { return m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km'; }
 
-  // ------------------------------------------------------------ toasts + notifications
-  function toast(a) {
+  // ------------------------------------------------------------ sound + toasts + notifications
+  var LS_MUTED = 'mp-sound-muted';
+  var audioCtx = null;
+
+  function getAudioCtx() {
+    if (audioCtx) return audioCtx;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    audioCtx = new Ctx();
+    return audioCtx;
+  }
+
+  function unlockAudio() {
+    try {
+      var ctx = getAudioCtx();
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+    } catch (e) { /* ignore */ }
+  }
+
+  function isMuted() {
+    try { return localStorage.getItem(LS_MUTED) === '1'; } catch (e) { return false; }
+  }
+
+  function refreshSoundButton() {
+    var btn = $('#sound-mute-btn');
+    if (!btn) return;
+    var muted = isMuted();
+    btn.textContent = muted ? 'Sound: Muted' : 'Sound: On';
+    btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+  }
+
+  function setMuted(muted) {
+    try {
+      if (muted) localStorage.setItem(LS_MUTED, '1');
+      else localStorage.removeItem(LS_MUTED);
+    } catch (e) { /* ignore */ }
+    refreshSoundButton();
+  }
+
+  function playChime(ctx) {
+    var now = ctx.currentTime;
+    var notes = [659.25, 880, 1046.5];
+    notes.forEach(function (freq, idx) {
+      var start = now + idx * 0.11;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.36);
+    });
+  }
+
+  function playSound(force, onBlocked) {
+    if (!force && isMuted()) return;
+    try {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        var settled = false;
+        ctx.resume().then(function () {
+          settled = true;
+          if (ctx.state === 'running') playChime(ctx);
+          else if (onBlocked) onBlocked();
+        }).catch(function () {
+          settled = true;
+          if (onBlocked) onBlocked();
+        });
+        setTimeout(function () {
+          if (!settled && ctx.state !== 'running' && onBlocked) onBlocked();
+        }, 200);
+      } else {
+        playChime(ctx);
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function toast(a, soundBlocked) {
     var box = $('#toasts');
     if (!box) return;
     var el = document.createElement('div');
     el.className = 'toast';
     var text = document.createElement('div');
     var b = document.createElement('b'); b.textContent = a.title;
-    var s = document.createElement('span'); s.textContent = a.body;
+    var s = document.createElement('span');
+    s.textContent = soundBlocked ? a.body + ' · Tap anywhere for sound' : a.body;
     text.appendChild(b); text.appendChild(s);
     var link = document.createElement('a'); link.href = base + 'Alerts'; link.textContent = 'View';
     var close = document.createElement('button'); close.type = 'button'; close.textContent = '✕';
@@ -60,13 +142,25 @@
 
   function notify(a) {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    try { new Notification('MemoPulse · ' + a.title, { body: a.body, tag: 'mp-' + a.alertId }); } catch (e) { /* ignore */ }
+    try { new Notification('MemoPulse · ' + a.title, { body: a.body, tag: 'mp-' + a.alertId, silent: false }); } catch (e) { /* ignore */ }
   }
 
-  function showAlerts(list) {
+  function showAlerts(list, skipReload) {
     if (!list || !list.length) return;
-    list.forEach(function (a) { toast(a); notify(a); });
-    if (page === 'alerts') setTimeout(function () { location.reload(); }, 1500);
+    var pendingSound = false;
+    playSound(false, function () { pendingSound = true; });
+    if ('vibrate' in navigator) {
+      try { navigator.vibrate([120, 60, 120]); } catch (e) { /* ignore */ }
+    }
+    setTimeout(function () {
+      list.forEach(function (a) { toast(a, pendingSound); notify(a); });
+      if (pendingSound) {
+        var replay = function () { playSound(false); };
+        document.addEventListener('pointerdown', replay, { once: true, passive: true });
+        document.addEventListener('keydown', replay, { once: true, passive: true });
+      }
+    }, 220);
+    if (page === 'alerts' && !skipReload) setTimeout(function () { location.reload(); }, 2000);
   }
 
   function requestNotifications() {
@@ -149,20 +243,41 @@
     distance: distance,
     fmtDist: fmtDist,
     getPosition: function () { return last; },
-    requestNotifications: requestNotifications
+    requestNotifications: requestNotifications,
+    playSound: playSound
   };
+
+  document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+  document.addEventListener('keydown', unlockAudio, { once: true, passive: true });
 
   document.addEventListener('DOMContentLoaded', function () {
     var nb = $('#notif-btn');
     if (nb) nb.addEventListener('click', requestNotifications);
     refreshNotifButton();
 
+    var testSoundBtn = $('#sound-test-btn');
+    if (testSoundBtn) testSoundBtn.addEventListener('click', function () { playSound(true); });
+    var muteBtn = $('#sound-mute-btn');
+    if (muteBtn) muteBtn.addEventListener('click', function () { setMuted(!isMuted()); });
+    refreshSoundButton();
+
     fetch(base + 'Places/Data')
       .then(function (r) { return r.json(); })
       .then(function (list) { places = list; startWatching(); })
       .catch(function () { /* no places yet */ });
 
+    var justFiredEl = $('#just-fired');
+    if (justFiredEl) {
+      try {
+        var jf = JSON.parse(justFiredEl.textContent || '[]');
+        if (jf && jf.length) showAlerts(jf, true);
+      } catch (e) { /* ignore */ }
+    }
+
     poll();
-    setInterval(poll, 30000);
+    setInterval(poll, 10000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) poll();
+    });
   });
 })();

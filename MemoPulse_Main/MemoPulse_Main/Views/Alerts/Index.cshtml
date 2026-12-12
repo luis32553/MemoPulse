@@ -12,7 +12,10 @@
     }
 </div>
 
-<button type="button" class="notif-btn" id="notif-btn" hidden>@Icons.Get("bell", 16) Allow Notifications</button>
+<div class="chips-row">
+    <button type="button" class="notif-btn" id="sound-test-btn">@Icons.Get("alarm", 16) Test sound</button>
+    <button type="button" class="notif-btn" id="sound-mute-btn" aria-pressed="false">Sound: On</button>
+</div>
 
 @if (Model.New.Count == 0)
 {
@@ -94,4 +97,9 @@
             <div class="muted">Completed · @(r.CompletedAt.HasValue ? Fmt.Clock(r.CompletedAt.Value) : "")</div>
         </div>
     </div>
+}
+
+@if (Model.JustFired.Count > 0)
+{
+    <script type="application/json" id="just-fired">@Json.Serialize(Model.JustFired)</script>
 }

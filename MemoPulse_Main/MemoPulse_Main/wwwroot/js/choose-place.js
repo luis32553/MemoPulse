@@ -83,7 +83,7 @@
   }
 
   function choose(item) {
-    el.id.value = item.placeId || 0;
+    el.id.value = item.id || item.placeId || 0;
     el.address.value = item.address || '';
     el.name.value = item.name || '';
     if (item.category) el.category.value = item.category;

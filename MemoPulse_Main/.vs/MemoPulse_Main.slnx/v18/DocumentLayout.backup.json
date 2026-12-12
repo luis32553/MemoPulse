@@ -1,7 +1,44 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Luis\\Documents\\Home-Page\\MemoPulse_Main\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\views\\places\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\views\\places\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\services\\reminderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\services\\reminderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\services\\patternservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\services\\patternservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\controllers\\alertcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\controllers\\alertcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\controllers\\chooseplacecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\controllers\\chooseplacecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\views\\reminders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\views\\reminders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\views\\reminders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\views\\reminders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\views\\alerts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\views\\alerts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|c:\\users\\casey\\onedrive\\desktop\\memopulse\\memopulse\\memopulse_main\\memopulse_main\\services\\alertservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D3C8167-D014-9559-0D83-C5F0D9AB43B8}|MemoPulse_Main\\MemoPulse_Main.csproj|solutionrelative:memopulse_main\\services\\alertservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +46,125 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReminderService.cs",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Services\\ReminderService.cs",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Services\\ReminderService.cs",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Services\\ReminderService.cs",
+              "RelativeToolTip": "MemoPulse_Main\\Services\\ReminderService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T11:19:16.652Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PatternService.cs",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Services\\PatternService.cs",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Services\\PatternService.cs",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Services\\PatternService.cs",
+              "RelativeToolTip": "MemoPulse_Main\\Services\\PatternService.cs",
+              "ViewState": "AgIAAE8AAAAA/VWA754XwDMAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T11:19:02.713Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ChoosePlaceController.cs",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Controllers\\ChoosePlaceController.cs",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Controllers\\ChoosePlaceController.cs",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Controllers\\ChoosePlaceController.cs",
+              "RelativeToolTip": "MemoPulse_Main\\Controllers\\ChoosePlaceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T10:22:52.976Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Reminders\\Edit.cshtml",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Views\\Reminders\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Reminders\\Edit.cshtml",
+              "RelativeToolTip": "MemoPulse_Main\\Views\\Reminders\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T10:05:09.697Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Reminders\\Details.cshtml",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Views\\Reminders\\Details.cshtml",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Reminders\\Details.cshtml",
+              "RelativeToolTip": "MemoPulse_Main\\Views\\Reminders\\Details.cshtml",
+              "ViewState": "AgIAAEcAAAAA4KKTpYorwF0AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T10:05:04.625Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "RelativeToolTip": "MemoPulse_Main\\Views\\Places\\Index.cshtml",
+              "ViewState": "AgIAACQAAAAAJgLVPxAdwC8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T10:04:53.708Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AlertService.cs",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Services\\AlertService.cs",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Services\\AlertService.cs",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Services\\AlertService.cs",
+              "RelativeToolTip": "MemoPulse_Main\\Services\\AlertService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T09:58:49.255Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AlertController.cs",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Controllers\\AlertController.cs",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Controllers\\AlertController.cs",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Controllers\\AlertController.cs",
+              "RelativeToolTip": "MemoPulse_Main\\Controllers\\AlertController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T09:57:51.624Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Alerts\\Index.cshtml",
+              "RelativeDocumentMoniker": "MemoPulse_Main\\Views\\Alerts\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\Views\\Alerts\\Index.cshtml",
+              "RelativeToolTip": "MemoPulse_Main\\Views\\Alerts\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEoAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T09:53:42.164Z",
+              "OwnerCaption": "%2"
             }
           ]
         }

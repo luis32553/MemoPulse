@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Luis\\Documents\\Home-Page\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj": {}
+    "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Luis\\Documents\\Home-Page\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj": {
+    "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Luis\\Documents\\Home-Page\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj",
+        "projectUniqueName": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj",
         "projectName": "MemoPulse_Main",
-        "projectPath": "C:\\Users\\Luis\\Documents\\Home-Page\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj",
-        "packagesPath": "C:\\Users\\Luis\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Luis\\Documents\\Home-Page\\MemoPulse_Main\\MemoPulse_Main\\obj\\",
+        "projectPath": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\MemoPulse_Main.csproj",
+        "packagesPath": "C:\\Users\\Casey\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Casey\\OneDrive\\Desktop\\MemoPulse\\MemoPulse\\MemoPulse_Main\\MemoPulse_Main\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Luis\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Casey\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -46,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -81,7 +80,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

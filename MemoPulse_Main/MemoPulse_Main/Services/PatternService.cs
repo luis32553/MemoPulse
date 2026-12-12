@@ -10,8 +10,8 @@ public class PatternService
 
     public PatternService(AppDbContext db) => _db = db;
 
-    public Task<bool> GetAutoCreateAsync() =>
-        _db.AppSettings.Select(s => s.AutoCreate).FirstOrDefaultAsync();
+    public async Task<bool> GetAutoCreateAsync() =>
+        (await _db.AppSettings.Select(s => (bool?)s.AutoCreate).FirstOrDefaultAsync()) ?? true;
 
     public async Task SetAutoCreateAsync(bool enabled)
     {

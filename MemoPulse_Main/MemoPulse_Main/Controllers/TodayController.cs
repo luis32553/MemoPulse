@@ -92,6 +92,9 @@ public class TodayController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error() => View("~/Views/Shared/Error.cshtml");
+
     private async Task FillPlacesAsync(ReminderEditVm vm)
     {
         vm.Places = await _db.Places.OrderBy(p => p.Name).ToListAsync();

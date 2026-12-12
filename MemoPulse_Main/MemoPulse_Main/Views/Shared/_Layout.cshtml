@@ -39,6 +39,10 @@
         }
 
         <main class="page">
+            @if (!bare)
+            {
+                <button type="button" class="notif-btn" id="notif-btn" hidden>@Icons.Get("bell", 16) Allow Notifications</button>
+            }
             @RenderBody()
         </main>
 
