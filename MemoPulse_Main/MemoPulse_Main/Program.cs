@@ -12,7 +12,7 @@ namespace MemoPulse_Main
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddHttpClient();
+            builder.Services.AddHttpClient<GeminiSuggestionService>();
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlite(builder.Configuration.GetConnectionString("Default") ?? "Data Source=memopulse.db"));
             builder.Services.AddScoped<ReminderService>();

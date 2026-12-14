@@ -16,6 +16,10 @@ public class SmartVm
     public bool AutoCreate { get; set; }
     public List<Reminder> AutoToday { get; set; } = new();
     public List<Suggestion> Suggestions { get; set; } = new();
+    public bool GeminiConfigured { get; set; }
+    public int ReminderCount { get; set; }
+    public string? ErrorMessage { get; set; }
+    public string? InfoMessage { get; set; }
 }
 
 public class ProfileVm
