@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MemoPulse.Controllers;
 
-/// <summary>Covers two pages: Reminder detail and Edit reminder.</summary>
+
 public class RemindersController : Controller
 {
     private const string DraftKey = "Draft";
@@ -24,7 +24,7 @@ public class RemindersController : Controller
         _alerts = alerts;
     }
 
-    // ------------------------------------------------------------ Reminder detail
+    
     public async Task<IActionResult> Details(int id)
     {
         var r = await _db.Reminders.Include(x => x.Place).FirstOrDefaultAsync(x => x.Id == id);
@@ -64,13 +64,13 @@ public class RemindersController : Controller
         return RedirectToAction("Index", "Today");
     }
 
-    // ------------------------------------------------------------ Edit reminder
+    
     [HttpGet]
     public async Task<IActionResult> Edit(int? id, int? placeId)
     {
         ReminderEditVm? vm = null;
 
-        // Coming back from "Choose a place": restore what the user had typed.
+        
         if (TempData[DraftKey] is string json)
         {
             var draft = JsonSerializer.Deserialize<ReminderEditVm>(json);
@@ -101,7 +101,7 @@ public class RemindersController : Controller
         return View(vm);
     }
 
-    /// <summary>Saves the draft in TempData, then lets the user pick a place.</summary>
+    
     [HttpPost]
     public IActionResult PickPlace(ReminderEditVm vm)
     {

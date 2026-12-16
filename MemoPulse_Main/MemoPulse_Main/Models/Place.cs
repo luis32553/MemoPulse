@@ -15,11 +15,11 @@ public class Place
     public double Lat { get; set; }
     public double Lng { get; set; }
 
-    /// <summary>Geofence radius in meters.</summary>
+    
     [Range(50, 5000)]
     public int RadiusM { get; set; } = 150;
 
-    /// <summary>Grocery, Gym, Home, Work or Other. Drives the map icon and the Smart patterns.</summary>
+    
     [StringLength(30)]
     public string Category { get; set; } = "Other";
 

@@ -1,7 +1,7 @@
-// Leaflet 2.0 maps, written from the Leaflet Quick Start (https://leafletjs.com/examples/quick-start/).
-//
-// Leaflet 2.0 is an ES module: the import map in _Layout.cshtml tells the browser where 'leaflet' lives,
-// and this file is loaded with <script type="module">. Other scripts reach it through window.MPMap.
+
+
+
+
 import { LeafletMap, TileLayer, Marker, Circle, CircleMarker, DivIcon, FeatureGroup } from 'leaflet';
 
 const EMOJI = { Grocery: '🧺', Home: '🏠', Gym: '🏋️', Work: '💼', Other: '📍' };
@@ -15,7 +15,7 @@ function escapeHtml(s) {
   return d.innerHTML;
 }
 
-/** The round emoji pin used for saved places. */
+
 function pin(category) {
   return new DivIcon({
     className: '',
@@ -29,14 +29,14 @@ function circleStyle() {
   return { color: '#1f4d3a', weight: 2, dashArray: '6 6', fillColor: '#1f4d3a', fillOpacity: 0.1 };
 }
 
-/** const map = new LeafletMap('id').setView([lat, lng], zoom);  + the OpenStreetMap tile layer. */
+
 function create(elementId, center, zoom) {
   const map = new LeafletMap(elementId).setView(center || DEFAULT_CENTER, zoom === undefined ? 5 : zoom);
   new TileLayer(TILES, { maxZoom: 19, attribution: ATTR }).addTo(map);
   return map;
 }
 
-/** Helpers so other scripts never need to import Leaflet themselves. */
+
 function marker(latlng, category, draggable) {
   return new Marker(latlng, { icon: pin(category), draggable: !!draggable });
 }
@@ -44,7 +44,7 @@ function circle(latlng, radius) {
   return new Circle(latlng, Object.assign({ radius: radius }, circleStyle()));
 }
 
-/** Draws saved places (marker + popup + radius circle) and the user's position. */
+
 function init(elementId, places, opts) {
   opts = opts || {};
   const map = create(elementId);
@@ -79,7 +79,7 @@ function init(elementId, places, opts) {
   if (known) draw(known);
 
   if (opts.locateButton) {
-    // A plain button on top of the map (Leaflet 2.0 removed Control.extend, and we don't need a Control for this).
+    
     const btn = document.createElement('div');
     btn.className = 'map-locate';
     btn.title = 'Centre on me';
