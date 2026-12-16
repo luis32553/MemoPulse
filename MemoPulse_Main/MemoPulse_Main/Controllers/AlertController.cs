@@ -21,7 +21,7 @@ public class AlertsController : Controller
     public async Task<IActionResult> Index()
     {
         var now = DateTime.Now;
-        var justFired = await _alerts.PollAsync(now);   // opening the page also catches anything that just became due
+        var justFired = await _alerts.PollAsync(now);   
 
         var today = now.Date;
         var vm = new AlertsVm
@@ -41,9 +41,9 @@ public class AlertsController : Controller
         return View(vm);
     }
 
-    // ------------------------------------------------ called by wwwroot/js/geofence.js
+    
 
-    /// <summary>The browser says the user entered or left a place.</summary>
+    
     [HttpPost]
     public async Task<IActionResult> Triggered([FromBody] GeofenceEventDto? dto)
     {
@@ -54,7 +54,7 @@ public class AlertsController : Controller
         return Json(new { alerts });
     }
 
-    /// <summary>Periodic check for due time reminders and finished snoozes.</summary>
+    
     [HttpPost]
     public async Task<IActionResult> Poll()
     {
@@ -62,7 +62,7 @@ public class AlertsController : Controller
         return Json(new { alerts });
     }
 
-    // ------------------------------------------------ buttons on the Alerts page
+    
 
     [HttpPost]
     public async Task<IActionResult> Complete(int id)

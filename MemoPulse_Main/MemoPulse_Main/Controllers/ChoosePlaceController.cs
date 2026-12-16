@@ -21,7 +21,7 @@ public class ChoosePlaceController : Controller
     [HttpGet]
     public async Task<IActionResult> Index(string? from, int? reminderId, int? placeId)
     {
-        TempData.Keep("Draft");   // the half-filled Edit reminder form is waiting for us
+        TempData.Keep("Draft");   
 
         var vm = new ChoosePlaceVm
         {
@@ -33,7 +33,7 @@ public class ChoosePlaceController : Controller
         return View(vm);
     }
 
-    /// <summary>Search box: saved places first, then OpenStreetMap results.</summary>
+    
     [HttpGet]
     public async Task<IActionResult> Search(string? q, CancellationToken ct)
     {

@@ -1,8 +1,8 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿
 
-// Write your JavaScript code.
-// Choose a place: search, tap the map, pick a radius, then submit the form. (Leaflet 2.0, loaded as a module after map.js)
+
+
+
 (function () {
   'use strict';
 
@@ -33,7 +33,7 @@
   var radius = sel ? sel.radiusM : 150;
   var hasPoint = !!sel;
 
-  // const map = new LeafletMap('choose-map').setView([lat, lng], 16) + tile layer: see MPMap.create in map.js
+  
   var map = MPMap.create('choose-map', start, sel || fix ? 16 : 5);
   var userMovedMap = false;
   map.on('dragstart', function () { userMovedMap = true; });
@@ -47,7 +47,7 @@
 
   if (!sel) window.addEventListener('mp:position', function (e) { centerOnPosition(e.detail); });
 
-  // Start near the user when there is no saved place being edited.
+  
   if (!sel && navigator.geolocation) {
     if (fix) centerOnPosition(fix);
     else navigator.geolocation.getCurrentPosition(function (p) {
@@ -55,7 +55,7 @@
     }, function () {}, { enableHighAccuracy: true, maximumAge: 30000, timeout: 8000 });
   }
 
-  // ------------------------------------------------------------ state helpers
+  
   function setPoint(lat, lng) {
     hasPoint = true;
     marker.setLatLng([lat, lng]); circle.setLatLng([lat, lng]);
@@ -93,7 +93,7 @@
     el.results.innerHTML = '';
   }
 
-  // ------------------------------------------------------------ search
+  
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
 
   function render(data) {
@@ -133,7 +133,7 @@
       fetch(cfg.searchUrl + '?q=' + encodeURIComponent(q))
         .then(function (r) { return r.json(); })
         .then(function (data) { if (mine === seq) render(data); })
-        .catch(function () { /* ignore */ });
+        .catch(function () {  });
     }, 500);
   }
 
@@ -142,8 +142,8 @@
   el.clear.addEventListener('click', function () { el.q.value = ''; el.results.innerHTML = ''; el.clear.hidden = true; });
   el.q.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
 
-  // ------------------------------------------------------------ map + form events
-  // Like the quick start's  map.on('click', onMapClick)  : tapping the map moves the pin there.
+  
+  
   map.on('click', function (e) {
     el.id.value = el.id.value || 0;
     setPoint(e.latlng.lat, e.latlng.lng);
@@ -171,7 +171,7 @@
     if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault();
   });
 
-  // ------------------------------------------------------------ initial state
+  
   setRadius(radius);
   if (sel) { el.name.value = sel.name; el.address.value = sel.address || ''; }
   validate();

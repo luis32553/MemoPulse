@@ -1,4 +1,4 @@
-﻿/* ===== COLORS ===== */
+﻿
 :root {
     --forest: #1E4D3B;
     --cocoa: #8C5A3C;
@@ -9,7 +9,7 @@
     --error: #B3402A;
 }
 
-/* ===== BASICS ===== */
+
 * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -22,7 +22,7 @@ body {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-    /* kapag binuksan ang sheet, hindi gagalaw ang page sa likod */
+    
 body.lock {       
         overflow: hidden;
     }
@@ -32,7 +32,7 @@ button, input {
     font-size: inherit;
     color: inherit;
 }
-/* trasition lumiliit ang button pag pinindot */
+
 button {
     cursor: pointer;
     border: 0;
@@ -44,7 +44,7 @@ button {
         transform: scale(.97);
     }
    
-    /* forest letters */
+    
     button:focus-visible, input:focus-visible {
         outline: 2px solid var(--forest);
         outline-offset: 2px;
@@ -59,7 +59,7 @@ button {
 .hidden {
     display: none !important;
 }
-/* smooth na paglabas ng sheet */
+
 .fade {
     animation: fade .25s ease;
 }
@@ -76,7 +76,7 @@ button {
     }
 }
 
-/* icons */
+
 .ic {
     width: 20px;
     height: 20px;
@@ -88,7 +88,7 @@ button {
     stroke-linejoin: round;
 }
 
-/* ===== TOP BAR ===== */
+
 .top {
     display: flex;
     align-items: center;
@@ -111,7 +111,7 @@ button {
         background: var(--beige);
     }
 
-/* ===== TEXT ===== */
+
 .label {
     font-size: 11px;
     font-weight: 600;
@@ -136,7 +136,7 @@ button {
     .title:focus {
         border-bottom-color: var(--tan);
     }
-    /* trasition sa title  */
+    
     .title.error {
         border-bottom-color: var(--error);
         animation: shake .3s;
@@ -151,7 +151,7 @@ button {
         transform: translateX(6px);
     }
 }
-/* sa note sa taas */
+
 .note-row {
     display: flex;
     align-items: center;
@@ -169,7 +169,7 @@ button {
         color: var(--cocoa);
     }
 
-/* ===== NOTES CHECKLIST ===== */
+
 .note-row {
     width: 100%;
     text-align: left;
@@ -278,7 +278,7 @@ button {
     margin: 10px 2px 14px;
 }
 
-/* ===== MODE BUTTONS ===== */
+
 .row {
     display: flex;
     gap: 10px;
@@ -303,7 +303,7 @@ button {
         box-shadow: 0 8px 18px -10px var(--forest);
     }
 
-/* ===== CARDS ===== */
+
 .card {
     display: flex;
     align-items: center;
@@ -346,7 +346,7 @@ button {
         font-size: 13px;
         color: var(--cocoa);
     }
-/* time set */
+
 .times {
     display: flex;
     align-items: center;
@@ -379,7 +379,7 @@ button {
             border-color: var(--error);
         }
 
-/* ===== ARRIVE / LEAVE ===== */
+
 .seg {
     display: flex;
     background: var(--beige);
@@ -402,7 +402,7 @@ button {
             box-shadow: 0 2px 8px -3px rgba(0,0,0,.25);
         }
 
-/* ===== REPEAT ===== */
+
 .repeat-head {
     display: flex;
     align-items: center;
@@ -478,7 +478,7 @@ button {
         color: #fff;
     }
 
-/* ===== PRIORITY ===== */
+
 .prio {
     flex: 1;
     display: flex;
@@ -491,13 +491,13 @@ button {
     color: var(--cocoa);
     border: 1px solid transparent;
 }
-    /* tinatago ang flag icon */
+    
     .prio .ic {
         display: none;
         width: 16px;
         height: 16px;
     }
-    /* lumalabas ang flag icon */
+    
     .prio.active {
         background: #F6E4D6;
         border-color: var(--cocoa);
@@ -508,9 +508,9 @@ button {
             display: inline;
         }
 
-/* ===== BOTTOM SAVE BAR ===== */
 
-/* fixed  hindi gumagalaw kahit mag-scroll */
+
+
 .savebar {
     position: fixed;
     left: 0;
@@ -525,7 +525,7 @@ button {
     max-width: 480px;
     margin: 0 auto;
 }
-/* red pag naka-off ang location */
+
 .status {
     display: flex;
     align-items: center;
@@ -555,7 +555,7 @@ button {
     box-shadow: 0 12px 24px -12px var(--forest);
 }
 
-/* ===== PLACE PICKER (bottom sheet) ===== */
+
 .overlay {
     position: fixed;
     inset: 0;
@@ -671,7 +671,7 @@ input[type=range] {
     margin: 0 0 20px;
 }
 
-/* ===== TOAST MESSAGE ===== */
+
 .toast {
     position: fixed;
     left: 50%;

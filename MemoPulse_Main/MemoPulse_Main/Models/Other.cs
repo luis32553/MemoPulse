@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MemoPulse.Models;
 
-/// <summary>One visit to a place. Written when a geofence enter/exit event arrives; feeds the Smart page.</summary>
+
 public class VisitLog
 {
     public int Id { get; set; }
@@ -12,7 +12,7 @@ public class VisitLog
     public DateTime? LeftAt { get; set; }
 }
 
-/// <summary>A notification that fired for a reminder (shown on the Alerts page).</summary>
+
 public class FiredAlert
 {
     public int Id { get; set; }
@@ -24,7 +24,7 @@ public class FiredAlert
     public DateTime? SnoozedUntil { get; set; }
 }
 
-/// <summary>A reminder idea produced by PatternService.</summary>
+
 public class Suggestion
 {
     public int Id { get; set; }
@@ -47,7 +47,7 @@ public class Suggestion
     public int RepeatDays { get; set; }
     public Priority Priority { get; set; } = Priority.Normal;
 
-    /// <summary>If true and "Auto-create reminders" is on, the reminder is created without asking.</summary>
+    
     public bool AutoCreatable { get; set; }
 
     public bool Dismissed { get; set; }

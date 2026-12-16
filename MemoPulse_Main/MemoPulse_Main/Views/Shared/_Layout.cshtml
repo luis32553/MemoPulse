@@ -1,7 +1,7 @@
 @inject MemoPulse.Services.ProfileService ProfileService
 @{
-    // Pages like Edit reminder / Choose a place / Reminder detail set ViewData["Bare"] = true:
-    // no brand header and no bottom tab bar, they draw their own back/close header.
+    
+    
     var bare = ViewData["Bare"] as bool? ?? false;
     var ctrl = (ViewContext.RouteData.Values["controller"] as string) ?? "";
     var profileName = !bare ? await ProfileService.GetNameAsync() : null;
@@ -18,12 +18,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" />
-    @* Leaflet 2.0 is an ES module. The import map tells the browser where 'leaflet' comes from (see js/map.js). *@
+    
     @Html.Raw("<script type=\"importmap\">{ \"imports\": { \"leaflet\": \"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js\" } }</script>")
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body data-base="@Url.Content("~/")" data-page="@ctrl">
-    @* Holds the anti-forgery token that geofence.js sends with its fetch() POSTs. *@
+    
     <form id="af" hidden>@Html.AntiForgeryToken()</form>
 
     <div class="app @(bare ? "bare" : "")">

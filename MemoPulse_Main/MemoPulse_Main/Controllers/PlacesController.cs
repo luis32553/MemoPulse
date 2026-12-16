@@ -21,7 +21,7 @@ public class PlacesController : Controller
         return View(places);
     }
 
-    /// <summary>Lightweight list used by the global geofence watcher in wwwroot/js/geofence.js.</summary>
+    
     [HttpGet]
     public async Task<IActionResult> Data()
     {
@@ -37,7 +37,7 @@ public class PlacesController : Controller
         var place = await _db.Places.FindAsync(id);
         if (place != null)
         {
-            _db.Places.Remove(place);   // reminders keep existing; their PlaceId becomes null
+            _db.Places.Remove(place);   
             await _db.SaveChangesAsync();
         }
         return RedirectToAction(nameof(Index));
