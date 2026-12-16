@@ -1,0 +1,456 @@
+﻿@{
+    Layout = "_Layout.Mobile";
+    ViewData["Title"] = "Edit reminder";
+}
+
+@* ===== ICONS ===== *@
+<svg style="display:none">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+</svg>
+
+@* ===== TOP BAR ===== *@
+<div class="top">
+  <button class="icon-btn" type="button" id="backBtn" aria-label="Back"><svg class="ic"><use href="#back"/></svg></button>
+  <h2>Edit reminder</h2>
+  <button class="icon-btn" type="button" id="closeBtn" aria-label="Discard changes"><svg class="ic"><use href="#close"/></svg></button>
+</div>
+
+@* ===== TITLE AND NOTE ===== *@
+<p class="label">What do you want to remember?</p>
+<input id="title" class="title" placeholder="Type your reminder" maxlength="60" />
+<button type="button" class="note-row" id="noteRow">
+    <svg class="ic"><use href="#list" /></svg>
+    <span id="note"></span>
+    <svg class="ic"><use href="#arrow" /></svg>
+</button>
+
+@* ===== AT A TIME / AT A PLACE ===== *@
+<p class="sub">Remind me...</p>
+<div class="row" id="modes">
+  <button type="button" class="mode" data-mode="time"><svg class="ic"><use href="#clock"/></svg> At a time</button>
+  <button type="button" class="mode" data-mode="place"><svg class="ic"><use href="#pin"/></svg> At a place</button>
+</div>
+
+@* ----- Shown when "At a time" is selected ----- *@
+<div id="timeBox" class="hidden">
+  <p class="hint">You will be reminded on the date and time you choose.</p>
+  <div class="card">
+    <svg class="ic"><use href="#clock"/></svg>
+    <div class="grow">
+      <small>Remind at</small>
+      <div class="times">
+        <input type="date" id="remindDate" />
+        <input type="time" id="remindTime" />
+      </div>
+    </div>
+  </div>
+</div>
+
+@* ----- Shown when "At a place" is selected ----- *@
+<div id="placeBox">
+  <p class="hint" id="placeHint"></p>
+
+  <button type="button" class="card" id="placeCard">
+    <svg class="ic"><use href="#pin"/></svg>
+    <div class="grow">
+      <small>Assigned location</small>
+      <strong id="placeName"></strong>
+      <span class="note" id="placeInfo"></span>
+    </div>
+    <svg class="ic"><use href="#arrow"/></svg>
+  </button>
+
+  <div class="seg" id="trigger">
+    <button type="button" data-trigger="arrive">When I arrive</button>
+    <button type="button" data-trigger="leave">When I leave</button>
+  </div>
+
+  <div class="card">
+    <svg class="ic"><use href="#cal"/></svg>
+    <div class="grow">
+      <small>Scheduled window</small>
+      <div class="times">
+        <input type="time" id="fromTime" /> –
+        <input type="time" id="toTime" />
+      </div>
+      <span class="note" id="windowNote"></span>
+    </div>
+  </div>
+</div>
+
+@* ===== REPEAT WEEKLY ===== *@
+<div class="repeat-head">
+  <svg class="ic"><use href="#repeat"/></svg>
+  <div class="grow"><span>Repeat weekly</span> <small id="daySummary"></small></div>
+  <button type="button" class="switch" id="repeatSwitch" aria-label="Repeat weekly"></button>
+</div>
+<div class="days" id="days">
+  <button type="button" class="day" data-i="0">M</button>
+  <button type="button" class="day" data-i="1">T</button>
+  <button type="button" class="day" data-i="2">W</button>
+  <button type="button" class="day" data-i="3">T</button>
+  <button type="button" class="day" data-i="4">F</button>
+  <button type="button" class="day" data-i="5">S</button>
+  <button type="button" class="day" data-i="6">S</button>
+</div>
+
+@* ===== PRIORITY ===== *@
+<p class="sub">Task priority</p>
+<div class="row" id="priority">
+  <button type="button" class="prio" data-p="Low"><svg class="ic"><use href="#flag"/></svg> Low</button>
+  <button type="button" class="prio" data-p="Normal"><svg class="ic"><use href="#flag"/></svg> Normal</button>
+  <button type="button" class="prio" data-p="High"><svg class="ic"><use href="#flag"/></svg> High</button>
+</div>
+
+@* ===== BOTTOM BAR  ===== *@
+<div class="savebar">
+  <div class="savebar-inner">
+    <button type="button" class="status" id="status">
+      <svg class="ic"><use href="#shield"/></svg>
+      <span id="statusText">Checking location access...</span>
+    </button>
+    <button type="button" class="save" id="saveBtn">
+      <svg class="ic"><use href="#check"/></svg> <span id="saveText">Save reminder</span>
+    </button>
+  </div>
+</div>
+
+@* ===== PLACE PICKER  ===== *@
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="sheet">
+  <div class="grabber"></div>
+  <h3>Choose a place</h3>
+  <div id="placeList"></div>
+  <button type="button" class="current" id="useCurrent">
+    <svg class="ic"><use href="#target"/></svg> Use my current location
+  </button>
+  <div class="radius-head"><span>Radius</span><strong id="radiusText"></strong></div>
+  <input type="range" id="radius" min="50" max="500" step="25" />
+  <button type="button" class="save" id="doneBtn">Done</button>
+</div>
+
+<div class="sheet" id="notesSheet">
+    <div class="grabber"></div>
+    <h3>Notes</h3>
+    <div id="noteList"></div>
+    <div class="add-row">
+        <input id="newItem" placeholder="Add an item" maxlength="40" />
+        <button type="button" id="addItem">Add</button>
+    </div>
+    <button type="button" class="save" id="notesDone">Done</button>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+  // -- Small helpers --
+  function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayText() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  // --Data --
+  var KEY = 'memopulse.reminder';                       // name used to remember your reminder
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var PLACES = [
+    { name: 'Greenway Market', addr: '3810 SE Belmont St' },
+    { name: 'Home',            addr: '12 Maple Avenue' },
+    { name: 'Work',            addr: '500 Main Street' }
+  ];
+
+  // Everything on the screen is stored in this one object
+  var state = {
+    title: 'Pick up groceries',
+    note: 'Oat milk, eggs, spinach & coffee',
+    mode: 'place',                  // 'time' or 'place'
+    place: PLACES[0],
+    radius: 150,
+    trigger: 'arrive',              // 'arrive' or 'leave'
+    from: '17:00', to: '20:00',
+    date: todayText(), time: '09:00',
+    repeatOn: true,
+    days: [false, true, false, false, true, false, false],   // Tue and Fri
+    priority: 'High'
+  };
+
+  // Load the reminder saved earlier 
+  try {
+        var saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved) { Object.assign(state, saved); }
+          // Turn the note text into a checklist the first time
+  if (!state.items) {
+            state.items = state.note.split(/,|&/).map(function (s) { return s.trim(); })
+              .filter(Boolean).map(function (t) { return { t: t, done: false }; });
+          }
+  } catch (e) { }
+
+  // -- Show the data on the screen --
+  function render() {
+    $('title').value = state.title;
+    var left = state.items.filter(function (it) { return !it.done; }).length;     // text ng notes
+  $('note').textContent = state.items.length ? state.note + ' · ' + left + ' left' : 'Add a note (optional)';
+    $('remindDate').value = state.date;
+    $('remindTime').value = state.time;
+    $('fromTime').value = state.from;
+    $('toTime').value = state.to;
+
+     // show the click botton, and hide the other one
+    each('#modes .mode', function (b) { b.classList.toggle('active', b.dataset.mode === state.mode); });
+    $('timeBox').classList.toggle('hidden', state.mode !== 'time');
+    $('placeBox').classList.toggle('hidden', state.mode !== 'place');
+
+    // location info
+    $('placeName').textContent = state.place.name;
+    $('placeInfo').textContent = state.place.addr + ' · ' + state.radius + ' m radius';
+    $('placeHint').textContent = state.trigger === 'arrive'
+      ? 'Location triggers when you enter the selected area.'
+      : 'Location triggers when you leave the selected area.';
+    $('windowNote').textContent = 'Only notify on ' + (state.trigger === 'arrive' ? 'arrival' : 'departure') + ' during this time';
+    each('#trigger button', function (b) { b.classList.toggle('active', b.dataset.trigger === state.trigger); });
+    // repeat switch
+    $('repeatSwitch').classList.toggle('on', state.repeatOn);
+    $('days').classList.toggle('off', !state.repeatOn);
+    each('#days .day', function (b) { b.classList.toggle('active', state.days[b.dataset.i]); });
+    $('daySummary').textContent = daySummary();
+
+    each('#priority .prio', function (b) { b.classList.toggle('active', b.dataset.p === state.priority); });
+  }
+
+  function daySummary() {
+    if (!state.repeatOn) { return 'Does not repeat'; }
+    var names = [];
+    state.days.forEach(function (on, i) { if (on) { names.push(DAYS[i]); } });
+    if (names.length === 0) { return 'No days picked'; }
+    if (names.length === 7) { return 'Every day'; }
+    if (names.length === 2) { return names.join(' & '); }
+    return names.join(', ');
+  }
+         
+   // -- Typing in the boxes --
+  $('title').oninput = function () { state.title = this.value; this.classList.remove('error'); }
+  $('remindDate').oninput = function () { state.date = this.value; this.classList.remove('error'); };
+  $('remindTime').oninput = function () { state.time = this.value; this.classList.remove('error'); };
+  $('fromTime').oninput = function () { state.from = this.value; this.classList.remove('error'); $('toTime').classList.remove('error'); };
+  $('toTime').oninput = function () { state.to = this.value; this.classList.remove('error'); $('fromTime').classList.remove('error'); };
+
+  // -- Buttons --
+  each('#modes .mode', function (b) {
+    b.onclick = function () { state.mode = b.dataset.mode; render(); $(state.mode === 'time' ? 'timeBox' : 'placeBox').classList.add('fade'); };
+  });
+  each('#trigger button', function (b) {
+    b.onclick = function () { state.trigger = b.dataset.trigger; render(); };
+  });
+  each('#days .day', function (b) {
+    b.onclick = function () { state.days[b.dataset.i] = !state.days[b.dataset.i]; render(); };
+  });
+  $('repeatSwitch').onclick = function () { state.repeatOn = !state.repeatOn; render(); };
+  each('#priority .prio', function (b) {
+    b.onclick = function () { state.priority = b.dataset.p; render(); };
+  });
+
+  // ----- Place picker -----
+  var list = [];
+  function renderPlaces() {
+    list = PLACES.slice();
+    var known = list.some(function (p) { return p.name === state.place.name; });
+    if (!known) { list.unshift(state.place); }         
+
+
+
+ // keep "Current location" in the list
+
+    var html = '';
+    list.forEach(function (p, i) {
+      var on = p.name === state.place.name;
+      html += '<button type="button" class="place' + (on ? ' active' : '') + '" data-i="' + i + '">'
+            + '<svg class="ic"><use href="#pin"/></svg>'
+            + '<span class="grow"><strong>' + p.name + '</strong><small>' + p.addr + '</small></span>'
+            + (on ? '<svg class="ic tick"><use href="#check"/></svg>' : '')
+            + '</button>';
+    });
+    $('placeList').innerHTML = html;
+    each('#placeList .place', function (b) {
+      b.onclick = function () { state.place = list[b.dataset.i]; render(); renderPlaces(); };
+    });
+    $('radius').value = state.radius;
+    $('radiusText').textContent = state.radius + ' m';
+  }
+  function openSheet() {
+    renderPlaces();
+    $('overlay').classList.add('open');
+    $('sheet').classList.add('open');
+    document.body.classList.add('lock');
+  }
+  function closeSheet() {
+    $('overlay').classList.remove('open');
+     each('.sheet', function (s) { s.classList.remove('open'); });
+    document.body.classList.remove('lock');
+          }
+  $('placeCard').onclick = openSheet;
+  $('overlay').onclick = closeSheet;
+  $('doneBtn').onclick = closeSheet;
+  document.onkeydown = function (e) { if (e.key === 'Escape') { closeSheet(); } };
+  $('radius').oninput = function () {
+    state.radius = Number(this.value);
+    $('radiusText').textContent = state.radius + ' m';
+    render();
+  };
+  $('useCurrent').onclick = function () {
+    if (!navigator.geolocation) { toast('This phone cannot share its location'); return; }
+    toast('Finding your location...');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      state.place = {
+        name: 'Current location',
+        addr: pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4)
+      };
+      render(); renderPlaces(); showStatus(true);
+      toast('Location set');
+    }, function () {
+      showStatus(false);
+      toast('Location access was blocked');
+    });
+  };
+
+  // ----- Location status line -----
+  function showStatus(ok) {
+    $('statusText').textContent = ok
+      ? "Location access is on. You're ready to go."
+      : 'Location is off. Tap here to allow it.';
+    $('status').classList.toggle('off', !ok);
+  }
+  if (navigator.permissions) {
+    navigator.permissions.query({ name: 'geolocation' }).then(function (r) { showStatus(r.state === 'granted'); });
+  } else { showStatus(false); }
+  $('status').onclick = function () {
+    if (!navigator.geolocation) { return; }
+    navigator.geolocation.getCurrentPosition(function () { showStatus(true); }, function () { showStatus(false); });
+  };
+
+  // ----- Message at the bottom -----
+  var toastTimer;
+  function toast(text) {
+    $('toast').textContent = text;
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $('toast').classList.remove('show'); }, 2200);
+  }
+
+  // ----- Top buttons -----
+  $('backBtn').onclick = function () {
+    if (history.length > 1) { history.back(); } else { toast('Nothing to go back to'); }
+  };
+  $('closeBtn').onclick = function () {
+    if (confirm('Discard your changes?')) { location.reload(); }
+  };
+
+  // ----- Save (with checks) -----
+  function fail(inputId, message) {
+    var el = $(inputId);
+    el.classList.remove('error');
+    void el.offsetWidth;                // restarts the shake animation
+    el.classList.add('error');
+    el.focus();
+    toast(message);
+    return false;
+  }
+  function isValid() {
+    if (state.title.trim() === '') { return fail('title', 'Please type what to remember'); }
+
+    if (state.mode === 'time') {
+      if (!state.date) { return fail('remindDate', 'Pick a date'); }
+      if (!state.time) { return fail('remindTime', 'Pick a time'); }
+if (new Date(state.date + 'T' + state.time) < new Date(Date.now() - 60000)) {
+        return fail('remindTime', 'That time has already passed');
+      }
+    } else {
+      if (!state.from) { return fail('fromTime', 'Pick a start time'); }
+      if (!state.to)   { return fail('toTime', 'Pick an end time'); }
+      if (state.from === state.to) { return fail('toTime', 'Start and end time must be different'); }
+    }
+
+    if (state.repeatOn && state.days.indexOf(true) === -1) {
+      toast('Pick at least one day, or turn off repeat');
+      return false;
+    }
+    return true;
+  }
+  $('saveBtn').onclick = function () {
+    if (!isValid()) { return; }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
+    console.log('Saved reminder:', state);          // press F12 > Console to see it
+    if (navigator.vibrate) { navigator.vibrate(40); }
+    $('saveText').textContent = 'Saved ✓';
+    toast('Reminder saved');
+    setTimeout(function () { $('saveText').textContent = 'Save reminder'; }, 1800);
+  };
+
+
+          // ----- Notes checklist -----
+          function esc(text) { var d = document.createElement('div'); d.textContent = text; return d.innerHTML; }
+
+          function renderNotes() {
+            var html = '';
+            state.items.forEach(function (it, i) {
+              html += '<div class="item' + (it.done ? ' done' : '') + '">'
+                    + '<button type="button" class="tick" data-i="' + i + '">'
+                    + '<span class="box"><svg class="ic"><use href="#check"/></svg></span>'
+                    + '<span class="txt">' + esc(it.t) + '</span></button>'
+                    + '<button type="button" class="del" data-i="' + i + '" aria-label="Remove"><svg class="ic"><use href="#close"/></svg></button>'
+                    + '</div>';
+            });
+            $('noteList').innerHTML = html || '<p class="hint">No items yet. Add one below.</p>';
+
+            each('#noteList .tick', function (b) {
+              b.onclick = function () { state.items[b.dataset.i].done = !state.items[b.dataset.i].done; updateNotes(); };
+            });
+            each('#noteList .del', function (b) {
+              b.onclick = function () { state.items.splice(b.dataset.i, 1); updateNotes(); };
+            });
+          }
+
+
+
+          // Notes Reminders
+          function updateNotes() {
+            state.note = state.items.map(function (it) { return it.t; }).join(', ');
+            try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }   // ticks are remembered right away
+            renderNotes();
+            render();
+          }
+          function addItem() {
+            var v = $('newItem').value.trim();
+            if (!v) { return; }
+            state.items.push({ t: v, done: false });
+            $('newItem').value = '';
+            updateNotes();
+            $('newItem').focus();
+          }
+          $('addItem').onclick = addItem;
+          $('newItem').onkeydown = function (e) { if (e.key === 'Enter') { addItem(); } };
+          $('noteRow').onclick = function () {
+            renderNotes();
+            $('overlay').classList.add('open');
+            $('notesSheet').classList.add('open');
+            document.body.classList.add('lock');
+          };
+          $('notesDone').onclick = closeSheet;
+
+
+  render();
+})();
+</script>
+}

@@ -1,0 +1,37 @@
+@model TodayVm
+@{
+    ViewData["Title"] = "Today";
+    var now = DateTime.Now;
+}
+
+<h1 class="display sm">Today</h1>
+<p class="lede">@now.ToString("dddd, MMMM d")</p>
+
+@if (TempData["Msg"] is string msg)
+{
+    <div class="flash">@msg</div>
+}
+
+<div class="sec-head">
+    <h2>On your list</h2>
+    <a class="btn btn-soft" asp-action="Create">@Icons.Get("plus", 16) Add reminder</a>
+</div>
+
+@if (Model.Upcoming.Count == 0)
+{
+    <div class="empty">Nothing due right now. Enjoy the breathing room.</div>
+}
+@foreach (var reminder in Model.Upcoming)
+{
+    <partial name="_ReminderCard" model="reminder" />
+}
+
+<div class="sec-head"><h2>Completed</h2></div>
+@if (Model.Completed.Count == 0)
+{
+    <div class="empty">No reminders completed today.</div>
+}
+@foreach (var reminder in Model.Completed)
+{
+    <partial name="_ReminderCard" model="reminder" />
+}

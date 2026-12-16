@@ -1,50 +1,67 @@
-﻿<!DOCTYPE html>
+@inject MemoPulse.Services.ProfileService ProfileService
+@{
+    // Pages like Edit reminder / Choose a place / Reminder detail set ViewData["Bare"] = true:
+    // no brand header and no bottom tab bar, they draw their own back/close header.
+    var bare = ViewData["Bare"] as bool? ?? false;
+    var ctrl = (ViewContext.RouteData.Values["controller"] as string) ?? "";
+    var profileName = !bare ? await ProfileService.GetNameAsync() : null;
+    var profileInitial = string.IsNullOrWhiteSpace(profileName) ? "?" : profileName.Trim()[0].ToString().ToUpperInvariant();
+    string Active(string c) => string.Equals(ctrl, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - MemoPulse_Main</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <title>@(ViewData["Title"] ?? "MemoPulse") · MemoPulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" />
+    @* Leaflet 2.0 is an ES module. The import map tells the browser where 'leaflet' comes from (see js/map.js). *@
+    @Html.Raw("<script type=\"importmap\">{ \"imports\": { \"leaflet\": \"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js\" } }</script>")
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/MemoPulse_Main.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MemoPulse_Main</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+<body data-base="@Url.Content("~/")" data-page="@ctrl">
+    @* Holds the anti-forgery token that geofence.js sends with its fetch() POSTs. *@
+    <form id="af" hidden>@Html.AntiForgeryToken()</form>
+
+    <div class="app @(bare ? "bare" : "")">
+        @if (!bare)
+        {
+            <header class="topbar">
+                <a class="brand" asp-controller="Today" asp-action="Index">
+                    <span class="brand-mark">@Icons.Get("pin", 22)</span>
+                    <span class="brand-name">Memo<b>Pulse</b></span>
+                </a>
+                <a class="avatar" asp-controller="Profile" asp-action="Index" title="Edit profile" aria-label="Edit profile">@profileInitial</a>
+            </header>
+        }
+
+        <main class="page">
+            @if (!bare)
+            {
+                <button type="button" class="notif-btn" id="notif-btn" hidden>@Icons.Get("bell", 16) Allow Notifications</button>
+            }
             @RenderBody()
         </main>
+
+        @if (!bare)
+        {
+            <nav class="tabbar" aria-label="Main">
+                <a class="tab @Active("Today")" asp-controller="Today" asp-action="Index">@Icons.Get("home", 24)<span>Today</span></a>
+                <a class="tab @Active("Places")" asp-controller="Places" asp-action="Index">@Icons.Get("map", 24)<span>Places</span></a>
+                <a class="tab @Active("Smart")" asp-controller="Smart" asp-action="Index">@Icons.Get("sparkles", 24)<span>Smart</span></a>
+                <a class="tab @Active("Alerts")" asp-controller="Alerts" asp-action="Index">@Icons.Get("bell", 24)<span>Alerts</span></a>
+            </nav>
+        }
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - MemoPulse_Main - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="toasts" aria-live="polite"></div>
+
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/geofence.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/map.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

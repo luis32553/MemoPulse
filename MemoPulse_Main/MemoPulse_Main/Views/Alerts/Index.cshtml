@@ -1,0 +1,105 @@
+﻿@model AlertsVm
+@{
+    ViewData["Title"] = "Alerts";
+}
+
+<h1 class="display sm">Your reminders</h1>
+<div class="alerts-sub">
+    <p class="lede">A nudge, right when you need it.</p>
+    @if (Model.New.Count > 0)
+    {
+        <span class="badge">@Model.New.Count new</span>
+    }
+</div>
+
+<div class="chips-row">
+    <button type="button" class="notif-btn" id="sound-test-btn">@Icons.Get("alarm", 16) Test sound</button>
+    <button type="button" class="notif-btn" id="sound-mute-btn" aria-pressed="false">Sound: On</button>
+</div>
+
+@if (Model.New.Count == 0)
+{
+    <div class="empty">You're all caught up. New alerts show up here the moment they fire.</div>
+}
+
+@foreach (var a in Model.New)
+{
+    var r = a.Reminder;
+    var isLoc = a.Reason == AlertReason.Location;
+    var kicker = isLoc
+        ? "LOCATION " + (r.Direction == Direction.Arrive ? "ENTERED" : "LEFT")
+        : "TIME REACHED" + (r.Time.HasValue ? " · " + Fmt.Time(r.Time.Value).ToUpperInvariant() : "");
+    <section class="alert-card @(isLoc ? "alert-dark" : "card")">
+        <div class="alert-top">
+            <span class="kicker">
+                @Icons.Get(isLoc ? "login" : "clock", 18) @kicker
+            </span>
+            <span class="alert-ago">@Fmt.Ago(a.FiredAt, Model.Now)</span>
+        </div>
+
+        <div class="alert-title">@r.Title</div>
+        @if (isLoc && r.Place != null)
+        {
+            <div class="alert-line">@(r.Direction == Direction.Arrive ? "You're at " : "You just left ") @r.Place.Name</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(r.Notes))
+        {
+            <div class="alert-notes">@r.Notes</div>
+        }
+        @if (isLoc && r.Place != null)
+        {
+            <div class="alert-meta">@Icons.Get("pin", 16) Inside your @r.Place.RadiusM m zone · @r.Priority Priority</div>
+        }
+    
+        @if (isLoc)
+        {
+            <form method="post" asp-action="Complete" asp-route-id="@a.Id">
+                <button type="submit" class="btn btn-light btn-block">@Icons.Get("check", 18) Complete</button>
+            </form>
+            <div class="alert-actions">
+                <button type="button" class="link-action" data-toggle-snooze aria-expanded="false">@Icons.Get("alarm", 18) Snooze</button>
+                <form method="post" asp-action="Dismiss" asp-route-id="@a.Id"><button type="submit" class="link-action">Dismiss</button></form>
+            </div>
+        }
+        else
+        {
+            <div class="alert-actions alert-actions-3">
+                <form method="post" asp-action="Complete" asp-route-id="@a.Id">
+                    <button type="submit" class="link-action link-strong">@Icons.Get("check", 18) Complete</button>
+                </form>
+                <button type="button" class="link-action link-accent" data-toggle-snooze aria-expanded="false">Snooze <span class="caret">▾</span></button>
+                <form method="post" asp-action="Dismiss" asp-route-id="@a.Id"><button type="submit" class="link-action link-muted">Dismiss</button></form>
+            </div>
+        }
+
+        <form method="post" asp-action="Snooze" asp-route-id="@a.Id" class="snooze-panel" hidden>
+            <div class="snooze-label">REMIND ME AGAIN IN</div>
+            <div class="snooze-chips">
+                <button type="submit" name="minutes" value="10">10 min</button>
+                <button type="submit" name="minutes" value="30">30 min</button>
+                <button type="submit" name="minutes" value="60">1 hour</button>
+            </div>
+        </form>
+    </section>
+}
+
+<div class="sec-head"><h2>Earlier today</h2><span class="muted">@(Model.New.Count == 0 ? "All caught up" : "")</span></div>
+@if (Model.CompletedToday.Count == 0)
+{
+    <div class="empty">Nothing completed yet today.</div>
+}
+@foreach (var r in Model.CompletedToday)
+{
+    <div class="donerow">
+        @Icons.Get("check-circle", 24)
+        <div>
+            <div class="donetitle">@r.Title</div>
+            <div class="muted">Completed · @(r.CompletedAt.HasValue ? Fmt.Clock(r.CompletedAt.Value) : "")</div>
+        </div>
+    </div>
+}
+
+@if (Model.JustFired.Count > 0)
+{
+    <script type="application/json" id="just-fired">@Json.Serialize(Model.JustFired)</script>
+}

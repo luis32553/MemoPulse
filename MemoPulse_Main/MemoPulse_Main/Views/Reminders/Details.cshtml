@@ -1,0 +1,156 @@
+@model Reminder
+@{
+    var r = Model;
+    ViewData["Title"] = r.Title;
+    ViewData["Bare"] = true;
+    var place = r.Place ?? new Place();
+    var hasMap = r.TriggerType == TriggerType.Place && r.Place != null;
+    var statusText = r.Status switch
+    {
+        ReminderStatus.Armed => "Armed",
+        ReminderStatus.Paused => "Paused",
+        _ => "Done"
+    };
+}
+
+<header class="bar">
+    <a class="icon-btn" asp-controller="Today" asp-action="Index" aria-label="Back">@Icons.Get("back", 24)</a>
+    <h1 class="bar-title"><span class="brand-mark sm">@Icons.Get("pin", 18)</span> Reminder</h1>
+    <a class="icon-btn" asp-action="Edit" asp-route-id="@r.Id" aria-label="Edit">@Icons.Get("edit", 22)</a>
+</header>
+
+<div class="chips-row">
+    <span class="chip chip-sage">@Icons.Get("radar", 14) @statusText</span>
+    @if (r.Priority == Priority.High)
+    {
+        <span class="chip chip-blush">@Icons.Get("flag", 14) High priority</span>
+    }
+    else
+    {
+        <span class="chip chip-tan">@r.Priority priority</span>
+    }
+    @if (r.Source == ReminderSource.Auto)
+    {
+        <span class="chip chip-tan">@Icons.Get("sparkles", 14) Auto-created</span>
+    }
+</div>
+
+<h1 class="display">@r.Title</h1>
+@if (!string.IsNullOrWhiteSpace(r.Notes))
+{
+    <p class="lede">@r.Notes</p>
+}
+
+@if (hasMap)
+{
+    <section class="card map-card">
+        <div id="detail-map" class="map"></div>
+        <div class="map-card-foot">
+            <span class="assigned-ico plain">@Icons.Get("pin", 24)</span>
+            <div class="rbody">
+                <div class="rtitle">@place.Name</div>
+                <div class="rsub">@place.Address</div>
+            </div>
+            <a class="icon-btn" target="_blank" rel="noopener" title="Open in OpenStreetMap"
+               href="https://www.openstreetmap.org/?mlat=@place.Lat&mlon=@place.Lng#map=17/@place.Lat/@place.Lng">@Icons.Get("nav", 22)</a>
+        </div>
+    </section>
+}
+
+<dl class="facts">
+    @if (r.TriggerType == TriggerType.Place && r.Place != null)
+    {
+        <div class="fact">
+            <span class="fact-ico">@Icons.Get("login", 22)</span>
+            <div>
+                <dt>LOCATION TRIGGER</dt>
+                <dd>@(r.Direction == Direction.Arrive ? "Entering" : "Leaving") the @place.RadiusM m @(r.Direction == Direction.Arrive ? "arrival" : "departure") area</dd>
+            </div>
+        </div>
+        <div class="fact">
+            <span class="fact-ico">@Icons.Get("calendar", 22)</span>
+            <div>
+                <dt>ACTIVE WINDOW</dt>
+                <dd>@(r.WindowStart.HasValue && r.WindowEnd.HasValue ? Fmt.Window(r.WindowStart.Value, r.WindowEnd.Value) : "Any time of day")</dd>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="fact">
+            <span class="fact-ico">@Icons.Get("clock", 22)</span>
+            <div>
+                <dt>TIME</dt>
+                <dd>@(r.Time.HasValue ? Fmt.Time(r.Time.Value) : "Not set")</dd>
+            </div>
+        </div>
+        @if (r.Place != null)
+        {
+            <div class="fact">
+                <span class="fact-ico">@Icons.Get("pin", 22)</span>
+                <div>
+                    <dt>PLACE</dt>
+                    <dd>@place.Name</dd>
+                </div>
+            </div>
+        }
+    }
+    <div class="fact">
+        <span class="fact-ico">@Icons.Get("repeat", 22)</span>
+        <div>
+            <dt>REPEATS</dt>
+            <dd>@(r.RepeatDays != 0 ? DayMask.FullLabel(r.RepeatDays) : r.DueDate.HasValue ? "Once, " + r.DueDate.Value.ToString("ddd, MMM d") : "Doesn't repeat")</dd>
+        </div>
+    </div>
+</dl>
+
+@if (hasMap && r.Status == ReminderStatus.Armed)
+{
+    <div class="banner banner-sage">
+        @Icons.Get("radar", 22)
+        <span>Watching for your arrival. You're <span class="js-dist" data-lat="@place.Lat" data-lng="@place.Lng" data-radius="@place.RadiusM">…</span>. Keep MemoPulse open in your browser so it can check.</span>
+    </div>
+}
+else if (r.Status == ReminderStatus.Paused)
+{
+    <div class="banner banner-sage">@Icons.Get("pause", 22) <span>Paused. This reminder won't fire until you resume it.</span></div>
+}
+else if (r.Status == ReminderStatus.Done && r.CompletedAt.HasValue)
+{
+    <div class="banner banner-sage">@Icons.Get("check-circle", 22) <span>Completed @Fmt.Clock(r.CompletedAt.Value). Edit it to re-arm.</span></div>
+}
+
+@if (r.Status != ReminderStatus.Done)
+{
+    <form method="post" asp-action="Complete" asp-route-id="@r.Id">
+        <button type="submit" class="btn btn-primary btn-block">@Icons.Get("check", 20) Mark complete</button>
+    </form>
+}
+
+<div class="detail-foot">
+    @if (r.Status != ReminderStatus.Done)
+    {
+        <form method="post" asp-action="TogglePause" asp-route-id="@r.Id">
+            <button type="submit" class="link-quiet">@(r.Status == ReminderStatus.Paused ? "Resume reminder" : "Pause reminder")</button>
+        </form>
+    }
+    <form method="post" asp-action="Delete" asp-route-id="@r.Id" data-confirm="Delete this reminder?">
+        <button type="submit" class="link-danger">Delete</button>
+    </form>
+</div>
+
+@section Scripts {
+    @if (hasMap)
+    {
+        <script type="module">
+            MPMap.init('detail-map', [{
+                id: @place.Id,
+                name: @Json.Serialize(place.Name),
+                lat: @place.Lat,
+                lng: @place.Lng,
+                radiusM: @place.RadiusM,
+                category: @Json.Serialize(place.Category)
+            }], {});
+        </script>
+    }
+}

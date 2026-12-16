@@ -1,0 +1,63 @@
+@model SmartVm
+@{
+    ViewData["Title"] = "Smart";
+}
+
+<h1 class="display sm">Smart</h1>
+<p class="lede">Find useful routines in your reminders and get ideas for what to remember next.</p>
+
+@if (Model.ErrorMessage is string error)
+{
+    <div class="errors">@error</div>
+}
+@if (Model.InfoMessage is string info)
+{
+    <div class="flash">@info</div>
+}
+
+<section class="card auto-card">
+    <div class="kicker">GEMINI REMINDER IDEAS</div>
+    <p class="auto-reason">Gemini reviews reminder titles and schedules to suggest future weekly reminders. Suggestions are never added unless you choose to accept them.</p>
+    @if (!Model.GeminiConfigured)
+    {
+        <p class="hint">To enable this, set the Gemini__ApiKey environment variable on the server and restart the app. Keep the key out of source control and browser code.</p>
+    }
+    <form method="post" asp-action="Generate">
+        <button type="submit" class="btn btn-primary btn-block" disabled="@(!Model.GeminiConfigured || Model.ReminderCount == 0)">
+            Analyze my reminders
+        </button>
+    </form>
+    @if (Model.ReminderCount == 0)
+    {
+        <p class="muted">Add reminders first to get suggestions.</p>
+    }
+</section>
+
+<div class="sec-head"><h2>Suggestions</h2></div>
+@if (Model.Suggestions.Count == 0)
+{
+    <div class="empty">No suggestions yet. Analyze your reminders to get started.</div>
+}
+@foreach (var suggestion in Model.Suggestions)
+{
+    <section class="card sugg">
+        <div class="sugg-top">
+            <div class="rbody">
+                <span class="kicker">@suggestion.PatternType</span>
+                <h2 class="rtitle">@suggestion.Title</h2>
+                <p class="auto-when">@suggestion.TriggerSummary</p>
+                <p class="auto-reason">@suggestion.Reason</p>
+            </div>
+        </div>
+        <div class="sugg-foot">
+            <form method="post" asp-action="Accept">
+                <input type="hidden" name="id" value="@suggestion.Id" />
+                <button type="submit" class="btn btn-soft">Add reminder</button>
+            </form>
+            <form method="post" asp-action="Dismiss">
+                <input type="hidden" name="id" value="@suggestion.Id" />
+                <button type="submit" class="link-quiet">Dismiss</button>
+            </form>
+        </div>
+    </section>
+}
