@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MemoPulse_Main")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0f36ee382badfa159981a1dfad2db82cf7bfefdc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c562eb5b9f6f54ea231a1a1d2f0f30652bc51c2")]
 [assembly: System.Reflection.AssemblyProductAttribute("MemoPulse_Main")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MemoPulse_Main")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

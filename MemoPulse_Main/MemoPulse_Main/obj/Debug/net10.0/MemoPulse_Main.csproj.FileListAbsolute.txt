@@ -192,8 +192,6 @@ C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Mai
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\scopedcss\bundle\MemoPulse_Main.styles.css
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\11xcbpz0vq-{0}-rjdcloqhyr-rjdcloqhyr.gz
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\2mfqdtpp9v-{0}-61n19gt1b8-61n19gt1b8.gz
-C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\7cdekjojgo-{0}-c23mkk2l3a-c23mkk2l3a.gz
-C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\629cymhcre-{0}-m5dl39je5m-m5dl39je5m.gz
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\97s2sl76ur-{0}-t1cqhe9u97-t1cqhe9u97.gz
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\n4vnijoo9f-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\vv9q6yzvbx-{0}-sejl45xvog-sejl45xvog.gz
@@ -266,9 +264,7 @@ C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Mai
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\MemoPulse_Main.pdb
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\MemoPulse_Main.genruntimeconfig.cache
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\ref\MemoPulse_Main.dll
-C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\aek4j2r213-{0}-vn47q9yljs-vn47q9yljs.gz
 C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\tewfh30fo0-{0}-miprrq2psi-miprrq2psi.gz
-C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\bo1edxmzih-{0}-aj8osbxqbj-aj8osbxqbj.gz
 C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\scratch\build\Debug\net10.0\appsettings.Development.json
 C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\scratch\build\Debug\net10.0\appsettings.json
 C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\scratch\build\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
@@ -286,8 +282,6 @@ C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\sc
 C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\scratch\build\Debug\net10.0\MemoPulse_Main.runtimeconfig.dev.json
 C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\scratch\build\Debug\net10.0\MemoPulse_Main.dll
 C:\Users\Casey\.gemini\antigravity\brain\66a99127-82d9-4aed-be1e-3798f6e5ab4d\scratch\build\Debug\net10.0\MemoPulse_Main.pdb
-C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\4qup2p1k9k-{0}-d9niiygzjp-d9niiygzjp.gz
-C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\Luis\Documents\LATESTVERSION\MemoPulse_Main\MemoPulse_Main\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\Luis\Documents\LATESTVERSION\MemoPulse_Main\MemoPulse_Main\bin\Debug\net10.0\appsettings.json
 C:\Users\Luis\Documents\LATESTVERSION\MemoPulse_Main\MemoPulse_Main\bin\Debug\net10.0\MemoPulse_Main.staticwebassets.runtime.json
@@ -549,3 +543,9 @@ C:\Users\Luis\Documents\FINALVERSION\MemoPulse_Main\MemoPulse_Main\obj\Debug\net
 C:\Users\Luis\Documents\FINALVERSION\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\MemoPulse_Main.pdb
 C:\Users\Luis\Documents\FINALVERSION\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\MemoPulse_Main.genruntimeconfig.cache
 C:\Users\Luis\Documents\FINALVERSION\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\ref\MemoPulse_Main.dll
+C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\bo1edxmzih-{0}-rg5fik5m1t-rg5fik5m1t.gz
+C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\aek4j2r213-{0}-aupystcs9x-aupystcs9x.gz
+C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\4qup2p1k9k-{0}-qz3clt4bb6-qz3clt4bb6.gz
+C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\7cdekjojgo-{0}-ho9gs6nd59-ho9gs6nd59.gz
+C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\compressed\629cymhcre-{0}-id7bp2rm8d-id7bp2rm8d.gz
+C:\Users\Casey\OneDrive\Desktop\MemoPulse\MemoPulse\MemoPulse_Main\MemoPulse_Main\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
