@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="MemoPulse_Main.Tests/MemoPulse_Main.Tests.csproj" />
   <Project Path="MemoPulse_Main/MemoPulse_Main.csproj" />
 </Solution>

@@ -15,7 +15,7 @@
 </header>
 
 <form method="post" asp-action="Save" id="edit-form" novalidate>
-    @* First submit button = what the Enter key presses. Keep it before the "choose a place" button. *@
+    
     <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Save</button>
 
     <input type="hidden" asp-for="Id" />
@@ -42,7 +42,7 @@
         </label>
     </div>
 
-    @* ------------------------------------------------ place trigger *@
+    
     <section data-section="Place">
         <p class="hint">Location triggers when you enter (or leave) the selected area.</p>
 
@@ -93,7 +93,7 @@
         </div>
     </section>
 
-    @* ------------------------------------------------ time trigger *@
+    
     <section data-section="Time">
         <p class="hint">You'll get a nudge at this time. Keep MemoPulse open in a tab to receive it.</p>
         <div class="card time-card">
@@ -158,7 +158,6 @@
             form.addEventListener('change', function () { syncTrigger(); syncWindow(); syncDays(); });
             syncTrigger(); syncWindow(); syncDays();
 
-            // Location permission banner
             var perm = document.getElementById('perm-text');
             function show(state) {
                 if (state === 'granted') perm.textContent = 'Location access is on. You’re ready to go.';

@@ -1,6 +1,5 @@
 /* /Views/Shared/_Layout.cshtml.rz.scp.css */
-/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+
 
 a.navbar-brand[b-opo7aiva87] {
   white-space: normal;
@@ -48,8 +47,7 @@ button.accept-policy[b-opo7aiva87] {
   line-height: 60px;
 }
 /* /Views/Shared/_Layout.Mobile.cshtml.rz.scp.css */
-/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+
 
 a.navbar-brand[b-qbcepdn6u6] {
   white-space: normal;

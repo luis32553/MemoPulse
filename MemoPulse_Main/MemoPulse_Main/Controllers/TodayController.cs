@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MemoPulse.Controllers;
 
-/// <summary>The Today page: list reminders, add, edit, delete, complete, undo.</summary>
+
 public class TodayController : Controller
 {
     private readonly AppDbContext _db;
@@ -21,14 +21,14 @@ public class TodayController : Controller
         _alerts = alerts;
     }
 
-    // ------------------------------------------------------------ READ: the list
+    
     public async Task<IActionResult> Index(string? tab)
     {
         var all = await _db.Reminders.Include(r => r.Place).AsNoTracking().ToListAsync();
         return View(TodayVm.Build(all, DateTime.Now, tab));
     }
 
-    // ------------------------------------------------------------ CREATE: show the empty form
+    
     [HttpGet]
     public async Task<IActionResult> Create()
     {
@@ -37,7 +37,7 @@ public class TodayController : Controller
         return View("~/Views/Reminders/Edit.cshtml", vm);
     }
 
-    // ------------------------------------------------------------ UPDATE: show the form with data
+    
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -49,7 +49,7 @@ public class TodayController : Controller
         return View("~/Views/Reminders/Edit.cshtml", vm);
     }
 
-    // ------------------------------------------------------------ CREATE + UPDATE: the form posts here
+    
     [HttpPost]
     public async Task<IActionResult> Save(ReminderEditVm vm)
     {
@@ -57,7 +57,7 @@ public class TodayController : Controller
         if (!ModelState.IsValid)
         {
             await FillPlacesAsync(vm);
-            return View("~/Views/Reminders/Edit.cshtml", vm); // redisplay with the error messages
+            return View("~/Views/Reminders/Edit.cshtml", vm); 
         }
 
         var isNew = vm.Id == 0;
@@ -67,7 +67,7 @@ public class TodayController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ------------------------------------------------------------ DELETE
+    
     [HttpPost]
     public async Task<IActionResult> Delete(int id)
     {
@@ -76,7 +76,7 @@ public class TodayController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ------------------------------------------------------------ COMPLETE / UNDO
+    
     [HttpPost]
     public async Task<IActionResult> Complete(int id)
     {
